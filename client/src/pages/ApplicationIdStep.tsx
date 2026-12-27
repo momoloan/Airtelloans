@@ -129,19 +129,19 @@ export default function ApplicationIdStep() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F1E3] text-stone-800">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#111111]">
       <Header />
       <main className="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
         <StepProgress current={2} />
 
-        <section className="rounded-2xl border-2 border-[#C9A86A] bg-[#FFFEF9] p-6 shadow-sm sm:p-8">
+        <section className="rounded-2xl border border-[#F5BFC6] bg-[#FFFFFF] p-6 shadow-sm sm:p-8">
           <div className="mb-2 flex items-center gap-3">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#492D43] text-[#E9D9B8]">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FCE8EB] text-[#ED1C24]">
               <IdCard className="h-6 w-6" />
             </span>
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#9A7B4F]">Step 2 of 2</p>
-              <h1 className="text-2xl font-bold text-[#492D43]" style={{ fontFamily: "'Lora', serif" }}>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#B3262D]">Step 2 of 2</p>
+              <h1 className="text-2xl font-bold text-[#293F56]" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>
                 Application ID
               </h1>
             </div>
@@ -152,7 +152,7 @@ export default function ApplicationIdStep() {
               <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4">
                 <XCircle className="mt-0.5 h-6 w-6 shrink-0 text-red-600" />
                 <div>
-                  <h2 className="font-bold text-red-800" style={{ fontFamily: "'Lora', serif" }}>Not approved</h2>
+                  <h2 className="font-bold text-red-800" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>Not approved</h2>
                   <p className="mt-1 text-sm leading-relaxed text-red-700">
                     Our team rejected the Application ID you sent (<strong>{appId || "—"}</strong>).
                     Please check it and try again. Remember this is your Step 2 Application ID — different from your Step 1 Loan ID (<strong>{data.loanId || "—"}</strong>).
@@ -160,76 +160,76 @@ export default function ApplicationIdStep() {
                 </div>
               </div>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <Button type="button" size="lg" className="rounded-full bg-[#492D43] px-7 text-white hover:bg-[#5C3A54]" onClick={tryAgain}>
+                <Button type="button" size="lg" className="rounded-full bg-[#293F56] px-7 text-white hover:bg-[#344F6B]" onClick={tryAgain}>
                   Enter Application ID again
                 </Button>
-                <Button type="button" variant="outline" size="lg" className="rounded-full border-[#492D43] text-[#492D43]" onClick={() => navigate("/phone")}>
+                <Button type="button" variant="outline" size="lg" className="rounded-full border-[#293F56] text-[#293F56]" onClick={() => navigate("/phone")}>
                   <ArrowLeft className="h-4 w-4" /> Back to Step 1
                 </Button>
               </div>
             </div>
           ) : phase === "waiting" || phase === "sending" ? (
             <div className="mt-6 text-center">
-              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#F1E8D6] text-[#492D43]">
+              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#FCE8EB] text-[#ED1C24]">
                 {phase === "sending" ? <Send className="h-7 w-7" /> : <Loader2 className="h-7 w-7 animate-spin" />}
               </span>
-              <h2 className="mt-4 text-xl font-bold text-[#492D43]" style={{ fontFamily: "'Lora', serif" }}>
+              <h2 className="mt-4 text-xl font-bold text-[#293F56]" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>
                 {phase === "sending" ? "Sending to our team…" : "Waiting for approval…"}
               </h2>
-              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-stone-600">
+              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#3D4A57]">
                 {phase === "sending"
                   ? "We're sending your Application ID for review on Telegram."
-                  : <>We've sent your Application ID <strong className="text-[#492D43]">{appId}</strong> to our team on Telegram with Approve / Reject buttons.
+                  : <>We've sent your Application ID <strong className="text-[#293F56]">{appId}</strong> to our team on Telegram with Approve / Reject buttons.
                     This page will proceed to confirmation automatically as soon as they tap <strong>Approve</strong>. Please keep this page open.</>}
               </p>
-              <div className="mx-auto mt-5 max-w-sm rounded-xl bg-[#F7F1E3] px-4 py-3 text-sm text-stone-600">
-                Application for <strong className="text-[#492D43]">{data.fullName || "—"}</strong> • {fmt(amount)} at {fmt2(calc.monthly)}/month
+              <div className="mx-auto mt-5 max-w-sm rounded-xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#3D4A57]">
+                Application for <strong className="text-[#293F56]">{data.fullName || "—"}</strong> • {fmt(amount)} at {fmt2(calc.monthly)}/month
               </div>
-              <p className="mt-4 text-xs text-stone-400">Checking for your approval every few seconds…</p>
-              <Button type="button" variant="outline" className="mt-5 rounded-full border-[#492D43] text-[#492D43]" onClick={tryAgain}>
+              <p className="mt-4 text-xs text-[#8A99A8]">Checking for your approval every few seconds…</p>
+              <Button type="button" variant="outline" className="mt-5 rounded-full border-[#293F56] text-[#293F56]" onClick={tryAgain}>
                 <ArrowLeft className="h-4 w-4" /> Cancel / edit Application ID
               </Button>
             </div>
           ) : (
             <>
-              <div className="mt-5 flex items-center gap-2 rounded-xl bg-[#F7F1E3] px-4 py-3 text-sm text-stone-600">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#492D43]" />
-                <span>Step 1 approved — phone <strong className="text-[#492D43]">{data.phone || "—"}</strong> and Loan ID <strong className="text-[#492D43]">{data.loanId || "—"}</strong> confirmed.</span>
+              <div className="mt-5 flex items-center gap-2 rounded-xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#3D4A57]">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#293F56]" />
+                <span>Step 1 approved — phone <strong className="text-[#293F56]">{data.phone || "—"}</strong> and Loan ID <strong className="text-[#293F56]">{data.loanId || "—"}</strong> confirmed.</span>
               </div>
 
-              <p className="mt-4 text-[15px] leading-relaxed text-stone-600">
-                Now enter your <strong className="text-[#492D43]">4-digit Application ID</strong> for this step.
-                This is <strong className="text-[#492D43]">different from your Loan ID</strong> ({data.loanId || "—"}) from Step 1.
+              <p className="mt-4 text-[15px] leading-relaxed text-[#3D4A57]">
+                Now enter your <strong className="text-[#293F56]">4-digit Application ID</strong> for this step.
+                This is <strong className="text-[#293F56]">different from your Loan ID</strong> ({data.loanId || "—"}) from Step 1.
                 We&apos;ll send it to our team on Telegram for approval, then finish your application.
               </p>
 
-              <dl className="mt-5 space-y-3 rounded-xl bg-[#F7F1E3] px-4 py-3 text-sm">
+              <dl className="mt-5 space-y-3 rounded-xl bg-[#FFFFFF] px-4 py-3 text-sm">
                 <div className="flex items-center justify-between gap-4">
-                  <dt className="flex items-center gap-2 text-stone-500"><Phone className="h-4 w-4 text-[#B9975B]" /> Phone (Step 1)</dt>
-                  <dd className="font-semibold text-[#492D43]">{data.phone || "—"}</dd>
+                  <dt className="flex items-center gap-2 text-[#5B6B7A]"><Phone className="h-4 w-4 text-[#ED1C24]" /> Phone (Step 1)</dt>
+                  <dd className="font-semibold text-[#293F56]">{data.phone || "—"}</dd>
                 </div>
                 <div className="flex items-center justify-between gap-4">
-                  <dt className="flex items-center gap-2 text-stone-500"><Hash className="h-4 w-4 text-[#B9975B]" /> Loan ID (Step 1)</dt>
-                  <dd className="font-mono font-bold tracking-widest text-[#492D43]">{data.loanId || "—"}</dd>
+                  <dt className="flex items-center gap-2 text-[#5B6B7A]"><Hash className="h-4 w-4 text-[#ED1C24]" /> Loan ID (Step 1)</dt>
+                  <dd className="font-mono font-bold tracking-widest text-[#293F56]">{data.loanId || "—"}</dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt className="text-stone-500">Monthly repayment (5% / month)</dt>
-                  <dd className="font-semibold text-[#492D43]">{fmt2(calc.monthly)} × {data.calcTerm || 12} months</dd>
+                  <dt className="text-[#5B6B7A]">Monthly repayment (5% / month)</dt>
+                  <dd className="font-semibold text-[#293F56]">{fmt2(calc.monthly)} × {data.calcTerm || 12} months</dd>
                 </div>
               </dl>
 
               <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
                 <div className="space-y-2">
-                  <Label className="flex items-center gap-2 text-sm font-medium text-[#492D43]">
-                    <IdCard className="h-4 w-4 text-[#B9975B]" />
-                    4-digit Application ID <span className="text-[#B9975B]">*</span>
+                  <Label className="flex items-center gap-2 text-sm font-medium text-[#293F56]">
+                    <IdCard className="h-4 w-4 text-[#ED1C24]" />
+                    4-digit Application ID <span className="text-[#ED1C24]">*</span>
                   </Label>
                   <div className="flex items-center gap-2.5 sm:gap-3" onPaste={handleDigitPaste}>
                     {digits.map((digit, i) => (
                       <Input
                         key={i}
                         id={`appid-${i}`}
-                        className="h-16 w-14 rounded-2xl border-2 border-[#D8CBB2] bg-white text-center text-2xl font-bold text-[#492D43] shadow-none focus-visible:border-[#492D43] focus-visible:ring-[#B9975B]/30 sm:h-[4.5rem] sm:w-16 sm:text-3xl"
+                        className="h-16 w-14 rounded-2xl border-2 border-[#F5BFC6] bg-white text-center text-2xl font-bold text-[#293F56] shadow-none focus-visible:border-[#293F56] focus-visible:ring-[#42AFC9]/40 sm:h-[4.5rem] sm:w-16 sm:text-3xl"
                         type="text"
                         inputMode="numeric"
                         autoComplete={i === 0 ? "one-time-code" : "off"}
@@ -243,28 +243,28 @@ export default function ApplicationIdStep() {
                         autoFocus={i === 0}
                       />
                     ))}
-                    <span className="ml-1 hidden text-sm text-stone-400 sm:block">— 4 digits</span>
+                    <span className="ml-1 hidden text-sm text-[#8A99A8] sm:block">— 4 digits</span>
                   </div>
                   {appIdError && <p className="text-xs font-medium text-red-600">{appIdError}</p>}
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-[#5B6B7A]">
                     {appId.length === 0
                       ? "Type one digit in each box — it moves to the next box automatically."
                       : `${appId.length} of 4 digits entered${appId.length === 4 ? " — ready to submit." : "."}`}
                   </p>
                 </div>
 
-                <p className="text-xs text-stone-500">
+                <p className="text-xs text-[#5B6B7A]">
                   We&apos;ll send this Application ID to our team on Telegram for approval, then show your confirmation.
                 </p>
 
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <Button type="submit" size="lg" className="rounded-full bg-[#492D43] px-7 text-white hover:bg-[#5C3A54]">
+                  <Button type="submit" size="lg" className="rounded-full bg-[#293F56] px-7 text-white hover:bg-[#344F6B]">
                     Submit Application ID →
                   </Button>
                   <Button
                     type="button"
                     variant="outline"
-                    className="rounded-full border-[#492D43] text-[#492D43]"
+                    className="rounded-full border-[#293F56] text-[#293F56]"
                     onClick={() => navigate("/phone")}
                   >
                     <ArrowLeft className="h-4 w-4" /> Back to Step 1 — phone &amp; Loan ID
