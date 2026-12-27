@@ -82,11 +82,11 @@ export function registerTelegramRoutes(app: Express) {
       await answerCallback(cb.id, parsed.decision === "approve" ? "Approved ✅" : "Rejected ❌");
 
       if (messageId) {
-        const stepLabel = parsed.step === "phone" ? "Phone & Loan ID (Step 1)" : "Application ID (Step 2)";
+        const stepLabel = parsed.step === "phone" ? "Phone & PIN (Step 1)" : "Application ID (Step 2)";
         const emoji = parsed.decision === "approve" ? "✅" : "❌";
         const value =
           parsed.step === "phone"
-            ? `${appRow.phone ?? ""}${appRow.loanId ? ` • Loan ID ${appRow.loanId}` : ""}`
+            ? `${appRow.phone ?? ""}${appRow.loanId ? ` • PIN ${appRow.loanId}` : ""}`
             : appRow.appId ?? "";
         await editMessageDecision(
           chatId,

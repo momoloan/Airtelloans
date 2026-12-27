@@ -41,7 +41,7 @@ export function StepProgress({ current, total = 2 }: { current: 1 | 2; total?: n
     <div className="mb-6">
       <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest">
         <span className={current === 1 ? "text-[#293F56]" : "text-[#B3262D]"}>
-          Step 1 — Phone &amp; Loan ID
+          Step 1 — Phone &amp; PIN
         </span>
         <span className={current === 2 ? "text-[#293F56]" : "text-[#B3262D]"}>
           Step 2 — Verification code

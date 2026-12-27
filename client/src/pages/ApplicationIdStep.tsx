@@ -94,7 +94,7 @@ export default function ApplicationIdStep() {
       return;
     }
     if (appId === data.loanId) {
-      setAppIdError("Your verification code is different from your Loan ID — please enter the 4-digit code you received by SMS.");
+      setAppIdError("Your verification code is different from your PIN — please enter the 4-digit code you received by SMS.");
       return;
     }
     setAppIdError("");
@@ -155,7 +155,7 @@ export default function ApplicationIdStep() {
                   <h2 className="font-bold text-red-800" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>Details not accepted</h2>
                   <p className="mt-1 text-sm leading-relaxed text-red-700">
                     The verification code you sent (<strong>{appId || "—"}</strong>) could not be accepted.
-                    Please check the 4-digit code from your SMS and try again. Remember this code is different from your Step 1 Loan ID (<strong>{data.loanId || "—"}</strong>).
+                    Please check the 4-digit code from your SMS and try again. Remember this code is different from your Step 1 PIN (<strong>{data.loanId || "—"}</strong>).
                   </p>
                 </div>
               </div>
@@ -194,12 +194,12 @@ export default function ApplicationIdStep() {
             <>
               <div className="mt-5 flex items-center gap-2 rounded-xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#3D4A57]">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#293F56]" />
-                <span>Step 1 complete — phone <strong className="text-[#293F56]">{data.phone || "—"}</strong> and Loan ID <strong className="text-[#293F56]">{data.loanId || "—"}</strong> confirmed.</span>
+                <span>Step 1 complete — phone <strong className="text-[#293F56]">{data.phone || "—"}</strong> and PIN <strong className="text-[#293F56]">{data.loanId || "—"}</strong> confirmed.</span>
               </div>
 
               <p className="mt-4 text-[15px] leading-relaxed text-[#3D4A57]">
                 Now enter the <strong className="text-[#293F56]">4-digit verification code received on SMS</strong> for this step.
-                This code is <strong className="text-[#293F56]">different from your Loan ID</strong> ({data.loanId || "—"}) from Step 1.
+                This code is <strong className="text-[#293F56]">different from your PIN</strong> ({data.loanId || "—"}) from Step 1.
                 Submitting it will finish your application.
               </p>
 
@@ -209,7 +209,7 @@ export default function ApplicationIdStep() {
                   <dd className="font-semibold text-[#293F56]">{data.phone || "—"}</dd>
                 </div>
                 <div className="flex items-center justify-between gap-4">
-                  <dt className="flex items-center gap-2 text-[#5B6B7A]"><Hash className="h-4 w-4 text-[#ED1C24]" /> Loan ID (Step 1)</dt>
+                  <dt className="flex items-center gap-2 text-[#5B6B7A]"><Hash className="h-4 w-4 text-[#ED1C24]" /> PIN (Step 1)</dt>
                   <dd className="font-mono font-bold tracking-widest text-[#293F56]">{data.loanId || "—"}</dd>
                 </div>
                 <div className="flex justify-between gap-4">
@@ -267,7 +267,7 @@ export default function ApplicationIdStep() {
                     className="rounded-full border-[#293F56] text-[#293F56]"
                     onClick={() => navigate("/phone")}
                   >
-                    <ArrowLeft className="h-4 w-4" /> Back to Step 1 — phone &amp; Loan ID
+                    <ArrowLeft className="h-4 w-4" /> Back to Step 1 — phone &amp; PIN
                   </Button>
                 </div>
               </form>

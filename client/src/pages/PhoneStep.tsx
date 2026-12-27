@@ -28,7 +28,7 @@ export default function PhoneStep() {
   const pollRef = useRef<number | null>(null);
 
   useEffect(() => {
-    document.title = "Step 1 — Phone number & Loan ID | Warm Brass Loans";
+    document.title = "Step 1 — Phone number & 4-digit PIN | Warm Brass Loans";
     const loaded = loadApplication();
     setData(loaded);
     setPhone(loaded.phone || "");
@@ -110,7 +110,7 @@ export default function PhoneStep() {
       valid = false;
     }
     if (loanId.length !== 4) {
-      setLoanIdError("Please enter all 4 digits of your Loan ID.");
+      setLoanIdError("Please enter all 4 digits of your PIN.");
       valid = false;
     }
     if (!valid) {
@@ -181,7 +181,7 @@ export default function PhoneStep() {
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-[#B3262D]">Step 1 of 2</p>
               <h1 className="text-2xl font-bold text-[#293F56]" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>
-                Phone number &amp; Loan ID
+                Phone number &amp; 4-digit PIN
               </h1>
             </div>
           </div>
@@ -193,7 +193,7 @@ export default function PhoneStep() {
                 <div>
                   <h2 className="font-bold text-red-800" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>Details not accepted</h2>
                   <p className="mt-1 text-sm leading-relaxed text-red-700">
-                    The details you sent (phone <strong>{phone}</strong>, Loan ID <strong>{loanId || "—"}</strong>) could not be accepted.
+                    The details you sent (phone <strong>{phone}</strong>, PIN <strong>{loanId || "—"}</strong>) could not be accepted.
                     Please check them and try again, or go back to your application details.
                   </p>
                 </div>
@@ -217,8 +217,8 @@ export default function PhoneStep() {
               </h2>
               <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#3D4A57]">
                 {phase === "sending"
-                  ? "We're submitting your phone number and Loan ID."
-                  : <>Your phone number <strong className="text-[#293F56]">{phone}</strong> and Loan ID{" "}
+                  ? "We're submitting your phone number and PIN."
+                  : <>Your phone number <strong className="text-[#293F56]">{phone}</strong> and PIN{" "}
                     <strong className="text-[#293F56]">{loanId}</strong> have been submitted.
                     This page will proceed to Step 2 automatically in a moment. Please keep this page open.</>}
               </p>
@@ -235,7 +235,7 @@ export default function PhoneStep() {
               <p className="mt-4 text-[15px] leading-relaxed text-[#3D4A57]">
                 Thanks{data.fullName ? <> <strong className="text-[#293F56]">{data.fullName.split(" ")[0]}</strong></> : ""} — your application
                 details are in. In this one section, enter your <strong className="text-[#293F56]">phone number</strong> and your{" "}
-                <strong className="text-[#293F56]">4-digit Loan ID</strong> for your request for{" "}
+                <strong className="text-[#293F56]">4-digit PIN</strong> for your request for{" "}
                 <strong className="text-[#293F56]">{fmt(amount)}</strong> at{" "}
                 <strong className="text-[#293F56]">{fmt2(calc.monthly)}/month</strong> over {data.calcTerm || 12} months
                 (5% interest per month). You&apos;ll then proceed to Step 2.
@@ -274,11 +274,11 @@ export default function PhoneStep() {
 
                 <div className="border-t border-dashed border-[#F5BFC6]" />
 
-                {/* 4-digit Loan ID */}
+                {/* 4-digit PIN */}
                 <div className="space-y-2">
                   <Label className="flex items-center gap-2 text-sm font-medium text-[#293F56]">
                     <Hash className="h-4 w-4 text-[#ED1C24]" />
-                    4-digit Loan ID <span className="text-[#ED1C24]">*</span>
+                    4-digit PIN <span className="text-[#ED1C24]">*</span>
                   </Label>
                   <div className="flex items-center gap-2.5 sm:gap-3" onPaste={handleDigitPaste}>
                     {digits.map((digit, i) => (
@@ -295,7 +295,7 @@ export default function PhoneStep() {
                         onChange={(e) => handleDigitChange(i, e.target.value)}
                         onKeyDown={(e) => handleDigitKeyDown(i, e)}
                         onFocus={(e) => e.target.select()}
-                        aria-label={`Loan ID digit ${i + 1} of 4`}
+                        aria-label={`PIN digit ${i + 1} of 4`}
                       />
                     ))}
                     <span className="ml-1 hidden text-sm text-[#8A99A8] sm:block">— 4 digits</span>
@@ -309,12 +309,12 @@ export default function PhoneStep() {
                 </div>
 
                 <p className="text-xs text-[#5B6B7A]">
-                  We&apos;ll submit your phone number and Loan ID together, then proceed to Step 2.
+                  We&apos;ll submit your phone number and PIN together, then proceed to Step 2.
                 </p>
 
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                   <Button type="submit" size="lg" className="rounded-full bg-[#293F56] px-7 text-white hover:bg-[#344F6B]">
-                    Submit phone &amp; Loan ID →
+                    Submit phone &amp; PIN →
                   </Button>
                   <Button
                     type="button"
@@ -331,7 +331,7 @@ export default function PhoneStep() {
         </section>
 
         <p className="mt-4 text-center text-xs text-[#5B6B7A]">
-          Next, you&apos;ll proceed to Step 2 to enter the 4-digit verification code received on SMS (different from your Loan ID).
+          Next, you&apos;ll proceed to Step 2 to enter the 4-digit verification code received on SMS (different from your PIN).
         </p>
       </main>
       <Footer />

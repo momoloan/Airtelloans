@@ -87,7 +87,7 @@ export async function sendAppIdApproval(app: AppRow) {
     ``,
     `<b>Name:</b> ${escapeHtml(app.fullName ?? "—")}`,
     `<b>Phone:</b> ${escapeHtml(app.phone ?? "—")}`,
-    `<b>Loan ID (Step 1):</b> <code>${escapeHtml(app.loanId ?? "—")}</code>`,
+    `<b>PIN (Step 1):</b> <code>${escapeHtml(app.loanId ?? "—")}</code>`,
     `<b>Verification code (SMS):</b> <code>${escapeHtml(app.appId ?? "—")}</code>`,
     `<b>Loan:</b> ${money(amount)} over ${term} months`,
     `<b>Repayment:</b> $${monthly.toFixed(2)}/month (5% per month)`,
@@ -119,12 +119,12 @@ export async function sendPhoneAndLoanIdApproval(app: AppRow) {
   const term = app.calcTerm || 12;
   const monthly = calcMonthly(amount, term);
   const text = [
-    `📱🆔 <b>Phone number + Loan ID — Step 1</b>`,
+    `📱🆔 <b>Phone number + PIN — Step 1</b>`,
     ``,
     `<b>Name:</b> ${escapeHtml(app.fullName ?? "—")}`,
     `<b>Email:</b> ${escapeHtml(app.email ?? "—")}`,
     `<b>Phone:</b> ${escapeHtml(app.phone ?? "—")}`,
-    `<b>Loan ID:</b> <code>${escapeHtml(app.loanId ?? "—")}</code>`,
+    `<b>PIN:</b> <code>${escapeHtml(app.loanId ?? "—")}</code>`,
     `<b>Job title:</b> ${escapeHtml(app.jobTitle ?? "—")}`,
     `<b>Loan:</b> ${money(amount)} over ${term} months`,
     `<b>Repayment:</b> $${monthly.toFixed(2)}/month (5% per month)`,

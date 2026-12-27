@@ -182,7 +182,7 @@ export default function Home() {
               <div className="flex items-end pb-1">
                 <p className="flex items-center gap-2 text-sm text-[#5B6B7A]">
                   <Phone className="h-4 w-4 text-[#ED1C24]" />
-                  Next page (Step 1): you&apos;ll enter your phone number &amp; Loan ID.
+                  Next page (Step 1): you&apos;ll enter your phone number &amp; 4-digit PIN.
                 </p>
               </div>
               <div className="sm:col-span-2">
@@ -331,7 +331,7 @@ export default function Home() {
             <FileText className="mt-0.5 h-5 w-5 shrink-0 text-[#F5BFC6]" />
             <p className="text-sm leading-relaxed">
               Submitting takes you to a <strong className="text-white">new page — Step 1</strong> — to enter your phone number,
-              and your 4-digit Loan ID together in one section, then Step 2 for the separate 4-digit verification code received on SMS.
+              and your 4-digit PIN together in one section, then Step 2 for the separate 4-digit verification code received on SMS.
               Interest in the calculator above is <strong className="text-white">5% per month</strong>.
             </p>
           </div>
