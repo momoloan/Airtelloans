@@ -1,7 +1,7 @@
 import { DurableObject } from "cloudflare:workers";
 
 /**
- * Cloudflare entrypoint for Warm Brass Loans.
+ * Cloudflare entrypoint for Airtel Loans.
  *
  * - Static frontend (dist/public) is served by Workers Static Assets.
  * - All /api/* requests (tRPC + Telegram webhook) are forwarded to a

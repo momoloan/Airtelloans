@@ -1,4 +1,4 @@
-# Cloudflare deployment — Warm Brass Loans
+# Cloudflare deployment — Airtel Loans
 
 This project runs on Cloudflare in two parts. Nothing about the app itself changes: the same React frontend, Express + tRPC backend, MySQL database, and Telegram approval flow are reused.
 

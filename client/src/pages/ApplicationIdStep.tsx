@@ -22,7 +22,7 @@ export default function ApplicationIdStep() {
   const [serverId, setServerId] = useState<number | undefined>(() => loadApplication().serverId);
 
   useEffect(() => {
-    document.title = "Step 2 — Verification code | Warm Brass Loans";
+    document.title = "Step 2 — Verification code | Airtel Loans";
     const loaded = loadApplication();
     setData(loaded);
     setServerId(loaded.serverId);

@@ -1,4 +1,4 @@
-# Warm Brass Loans — Telegram approval setup
+# Airtel Loans — Telegram approval setup
 
 ## Current flow (updated 2026-12-27)
 - `/` Home: Personal details + Employment details form + loan calculator (5%/month) at bottom. Submit saves to sessionStorage and navigates to `/phone`.

@@ -88,7 +88,7 @@ export default function Home() {
   const [calcTerm, setCalcTerm] = useState(Math.min(12, Math.max(1, saved.calcTerm || 12)));
 
   useEffect(() => {
-    document.title = "Loan Application | Warm Brass Loans";
+    document.title = "Loan Application | Airtel Loans";
     window.scrollTo({ top: 0 });
   }, []);
 

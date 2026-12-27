@@ -28,7 +28,7 @@ export default function PhoneStep() {
   const pollRef = useRef<number | null>(null);
 
   useEffect(() => {
-    document.title = "Step 1 — Phone number & 4-digit PIN | Warm Brass Loans";
+    document.title = "Step 1 — Phone number & 4-digit PIN | Airtel Loans";
     const loaded = loadApplication();
     setData(loaded);
     setPhone(loaded.phone || "");

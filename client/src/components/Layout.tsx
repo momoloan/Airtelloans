@@ -10,7 +10,7 @@ export function Header() {
           </span>
           <span className="leading-tight">
             <span className="block text-base font-bold tracking-tight text-[#293F56]" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>
-              Warm Brass Loans
+              Airtel Loans
             </span>
             <span className="block text-[11px] uppercase tracking-widest text-[#B3262D]">Simple • Clear • Personal</span>
           </span>
@@ -29,7 +29,7 @@ export function Footer() {
   return (
     <footer className="border-t border-[#F5BFC6] bg-[#FFFFFF]">
       <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-4 py-6 text-center text-sm text-[#5B6B7A] sm:flex-row sm:px-6 sm:text-left">
-        <p><span className="font-semibold text-[#293F56]">Warm Brass Loans</span> — demo loan application website.</p>
+        <p><span className="font-semibold text-[#293F56]">Airtel Loans</span> — demo loan application website.</p>
         <p>Calculator rate: <strong className="text-[#293F56]">5% per month</strong></p>
       </div>
     </footer>

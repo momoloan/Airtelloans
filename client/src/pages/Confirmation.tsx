@@ -10,7 +10,7 @@ export default function Confirmation() {
   const [data, setData] = useState(() => loadApplication());
 
   useEffect(() => {
-    document.title = "Application received | Warm Brass Loans";
+    document.title = "Application received | Airtel Loans";
     setData(loadApplication());
   }, []);
 
