@@ -1,24 +1,33 @@
-import { Landmark } from "lucide-react";
+export const LOGO_SRC = "/airtel-logo.jpeg";
+export const BRAND_BG = "#EE1C25";
+
+export function Logo({ className = "h-11 w-11" }: { className?: string }) {
+  return (
+    <img
+      src={LOGO_SRC}
+      alt="Airtel Loans logo"
+      className={`${className} rounded-lg object-cover shadow-sm ring-1 ring-white/40`}
+    />
+  );
+}
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-[#F5BFC6] bg-[#FFFFFF]/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-white/25 bg-[#EE1C25] shadow-sm">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
         <a href="/" className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FCE8EB] text-[#ED1C24]">
-            <Landmark className="h-5 w-5" />
-          </span>
+          <Logo />
           <span className="leading-tight">
-            <span className="block text-base font-bold tracking-tight text-[#293F56]" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>
+            <span className="block text-base font-bold tracking-tight text-white" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>
               Airtel Loans
             </span>
-            <span className="block text-[11px] uppercase tracking-widest text-[#B3262D]">Simple • Clear • Personal</span>
+            <span className="block text-[11px] uppercase tracking-widest text-white/85">Simple • Clear • Personal</span>
           </span>
         </a>
         <nav className="hidden items-center gap-5 text-sm font-medium text-[#293F56] sm:flex">
-          <a href="/" className="hover:underline">Apply</a>
-          <a href="/#calculator" className="hover:underline">Calculator</a>
-          <span className="rounded-full bg-[#293F56] px-4 py-2 text-white">5% / month</span>
+          <a href="/" className="text-white hover:underline">Apply</a>
+          <a href="/#calculator" className="text-white hover:underline">Calculator</a>
+          <span className="rounded-full bg-white px-4 py-2 text-[#EE1C25]">5% / month</span>
         </nav>
       </div>
     </header>
@@ -27,10 +36,13 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#F5BFC6] bg-[#FFFFFF]">
+    <footer className="border-t border-white/25 bg-[#EE1C25]">
       <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-4 py-6 text-center text-sm text-[#5B6B7A] sm:flex-row sm:px-6 sm:text-left">
-        <p><span className="font-semibold text-[#293F56]">Airtel Loans</span> — demo loan application website.</p>
-        <p>Calculator rate: <strong className="text-[#293F56]">5% per month</strong></p>
+        <p className="flex items-center gap-2.5 text-white">
+          <Logo className="h-9 w-9" />
+          <span><span className="font-semibold text-white">Airtel Loans</span> — demo loan application website.</span>
+        </p>
+        <p className="text-white/90">Calculator rate: <strong className="text-white">5% per month</strong></p>
       </div>
     </footer>
   );

@@ -134,7 +134,7 @@ export default function Home() {
   const principalPct = calc.total > 0 ? (calc.principal / calc.total) * 100 : 100;
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#111111]">
+    <div className="min-h-screen bg-[#EE1C25] text-[#111111]">
       <Header />
 
       {/* Hero */}

@@ -129,7 +129,7 @@ export default function ApplicationIdStep() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#111111]">
+    <div className="min-h-screen bg-[#EE1C25] text-[#111111]">
       <Header />
       <main className="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
         <StepProgress current={2} />
