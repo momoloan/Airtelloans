@@ -1,0 +1,6 @@
+# Local Cloudflare development secrets — copy to .dev.vars (never commit .dev.vars)
+# Production: set with `pnpm wrangler secret put <NAME>`
+DATABASE_URL="mysql://user:password@host:3306/database"
+TELEGRAM_BOT_TOKEN="123456:replace-with-your-bot-token"
+TELEGRAM_CHAT_ID="replace-with-your-chat-id"
+TELEGRAM_WEBHOOK_SECRET="replace-with-a-long-random-secret"
