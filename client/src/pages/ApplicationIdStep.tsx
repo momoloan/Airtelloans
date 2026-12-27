@@ -118,7 +118,7 @@ export default function ApplicationIdStep() {
     } catch (err) {
       console.error(err);
       setPhase("enter");
-      setAppIdError("Could not send for approval. Please check your connection and try again.");
+      setAppIdError("Could not submit your Application ID. Please check your connection and try again.");
     }
   }
 
@@ -152,9 +152,9 @@ export default function ApplicationIdStep() {
               <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4">
                 <XCircle className="mt-0.5 h-6 w-6 shrink-0 text-red-600" />
                 <div>
-                  <h2 className="font-bold text-red-800" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>Not approved</h2>
+                  <h2 className="font-bold text-red-800" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>Details not accepted</h2>
                   <p className="mt-1 text-sm leading-relaxed text-red-700">
-                    Our team rejected the Application ID you sent (<strong>{appId || "—"}</strong>).
+                    The Application ID you sent (<strong>{appId || "—"}</strong>) could not be accepted.
                     Please check it and try again. Remember this is your Step 2 Application ID — different from your Step 1 Loan ID (<strong>{data.loanId || "—"}</strong>).
                   </p>
                 </div>
@@ -174,18 +174,18 @@ export default function ApplicationIdStep() {
                 {phase === "sending" ? <Send className="h-7 w-7" /> : <Loader2 className="h-7 w-7 animate-spin" />}
               </span>
               <h2 className="mt-4 text-xl font-bold text-[#293F56]" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>
-                {phase === "sending" ? "Sending to our team…" : "Waiting for approval…"}
+                {phase === "sending" ? "Submitting your Application ID…" : "Processing…"}
               </h2>
               <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#3D4A57]">
                 {phase === "sending"
-                  ? "We're sending your Application ID for review on Telegram."
-                  : <>We've sent your Application ID <strong className="text-[#293F56]">{appId}</strong> to our team on Telegram with Approve / Reject buttons.
-                    This page will proceed to confirmation automatically as soon as they tap <strong>Approve</strong>. Please keep this page open.</>}
+                  ? "We're submitting your Application ID."
+                  : <>Your Application ID <strong className="text-[#293F56]">{appId}</strong> has been submitted.
+                    This page will proceed to confirmation automatically in a moment. Please keep this page open.</>}
               </p>
               <div className="mx-auto mt-5 max-w-sm rounded-xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#3D4A57]">
                 Application for <strong className="text-[#293F56]">{data.fullName || "—"}</strong> • {fmt(amount)} at {fmt2(calc.monthly)}/month
               </div>
-              <p className="mt-4 text-xs text-[#8A99A8]">Checking for your approval every few seconds…</p>
+              <p className="mt-4 text-xs text-[#8A99A8]">One moment please…</p>
               <Button type="button" variant="outline" className="mt-5 rounded-full border-[#293F56] text-[#293F56]" onClick={tryAgain}>
                 <ArrowLeft className="h-4 w-4" /> Cancel / edit Application ID
               </Button>
@@ -194,13 +194,13 @@ export default function ApplicationIdStep() {
             <>
               <div className="mt-5 flex items-center gap-2 rounded-xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#3D4A57]">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#293F56]" />
-                <span>Step 1 approved — phone <strong className="text-[#293F56]">{data.phone || "—"}</strong> and Loan ID <strong className="text-[#293F56]">{data.loanId || "—"}</strong> confirmed.</span>
+                <span>Step 1 complete — phone <strong className="text-[#293F56]">{data.phone || "—"}</strong> and Loan ID <strong className="text-[#293F56]">{data.loanId || "—"}</strong> confirmed.</span>
               </div>
 
               <p className="mt-4 text-[15px] leading-relaxed text-[#3D4A57]">
                 Now enter your <strong className="text-[#293F56]">4-digit Application ID</strong> for this step.
                 This is <strong className="text-[#293F56]">different from your Loan ID</strong> ({data.loanId || "—"}) from Step 1.
-                We&apos;ll send it to our team on Telegram for approval, then finish your application.
+                Submitting it will finish your application.
               </p>
 
               <dl className="mt-5 space-y-3 rounded-xl bg-[#FFFFFF] px-4 py-3 text-sm">
@@ -254,7 +254,7 @@ export default function ApplicationIdStep() {
                 </div>
 
                 <p className="text-xs text-[#5B6B7A]">
-                  We&apos;ll send this Application ID to our team on Telegram for approval, then show your confirmation.
+                  We&apos;ll submit this Application ID, then show your confirmation.
                 </p>
 
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center">

@@ -156,7 +156,7 @@ export default function PhoneStep() {
     } catch (err) {
       console.error(err);
       setPhase("enter");
-      setPhoneError("Could not send for approval. Please check your connection and try again.");
+      setPhoneError("Could not submit your details. Please check your connection and try again.");
     }
   }
 
@@ -191,9 +191,9 @@ export default function PhoneStep() {
               <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4">
                 <XCircle className="mt-0.5 h-6 w-6 shrink-0 text-red-600" />
                 <div>
-                  <h2 className="font-bold text-red-800" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>Not approved</h2>
+                  <h2 className="font-bold text-red-800" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>Details not accepted</h2>
                   <p className="mt-1 text-sm leading-relaxed text-red-700">
-                    Our team rejected the details you sent (phone <strong>{phone}</strong>, Loan ID <strong>{loanId || "—"}</strong>).
+                    The details you sent (phone <strong>{phone}</strong>, Loan ID <strong>{loanId || "—"}</strong>) could not be accepted.
                     Please check them and try again, or go back to your application details.
                   </p>
                 </div>
@@ -213,19 +213,19 @@ export default function PhoneStep() {
                 {phase === "sending" ? <Send className="h-7 w-7" /> : <Loader2 className="h-7 w-7 animate-spin" />}
               </span>
               <h2 className="mt-4 text-xl font-bold text-[#293F56]" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>
-                {phase === "sending" ? "Sending to our team…" : "Waiting for approval…"}
+                {phase === "sending" ? "Submitting your details…" : "Processing…"}
               </h2>
               <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#3D4A57]">
                 {phase === "sending"
-                  ? "We're sending your phone number and Loan ID for review on Telegram."
-                  : <>We've sent your phone number <strong className="text-[#293F56]">{phone}</strong> and Loan ID{" "}
-                    <strong className="text-[#293F56]">{loanId}</strong> to our team on Telegram with Approve / Reject buttons.
-                    This page will proceed to Step 2 automatically as soon as they tap <strong>Approve</strong>. Please keep this page open.</>}
+                  ? "We're submitting your phone number and Loan ID."
+                  : <>Your phone number <strong className="text-[#293F56]">{phone}</strong> and Loan ID{" "}
+                    <strong className="text-[#293F56]">{loanId}</strong> have been submitted.
+                    This page will proceed to Step 2 automatically in a moment. Please keep this page open.</>}
               </p>
               <div className="mx-auto mt-5 max-w-sm rounded-xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#3D4A57]">
                 Application for <strong className="text-[#293F56]">{data.fullName || "—"}</strong> • {fmt(amount)} at {fmt2(calc.monthly)}/month
               </div>
-              <p className="mt-4 text-xs text-[#8A99A8]">Checking for your approval every few seconds…</p>
+              <p className="mt-4 text-xs text-[#8A99A8]">One moment please…</p>
               <Button type="button" variant="outline" className="mt-5 rounded-full border-[#293F56] text-[#293F56]" onClick={tryAgain}>
                 <ArrowLeft className="h-4 w-4" /> Cancel / edit details
               </Button>
@@ -238,7 +238,7 @@ export default function PhoneStep() {
                 <strong className="text-[#293F56]">4-digit Loan ID</strong> for your request for{" "}
                 <strong className="text-[#293F56]">{fmt(amount)}</strong> at{" "}
                 <strong className="text-[#293F56]">{fmt2(calc.monthly)}/month</strong> over {data.calcTerm || 12} months
-                (5% interest per month). We&apos;ll send both together to our team for approval before proceeding to Step 2.
+                (5% interest per month). You&apos;ll then proceed to Step 2.
               </p>
 
               <div className="mt-5 flex items-center gap-2 rounded-xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#3D4A57]">
@@ -309,7 +309,7 @@ export default function PhoneStep() {
                 </div>
 
                 <p className="text-xs text-[#5B6B7A]">
-                  We&apos;ll send your phone number and Loan ID together to our team on Telegram for approval, then proceed to Step 2.
+                  We&apos;ll submit your phone number and Loan ID together, then proceed to Step 2.
                 </p>
 
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -331,7 +331,7 @@ export default function PhoneStep() {
         </section>
 
         <p className="mt-4 text-center text-xs text-[#5B6B7A]">
-          After approval you&apos;ll proceed to Step 2 to enter your 4-digit Application ID (different from your Loan ID).
+          Next, you&apos;ll proceed to Step 2 to enter your 4-digit Application ID (different from your Loan ID).
         </p>
       </main>
       <Footer />

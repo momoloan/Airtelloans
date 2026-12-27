@@ -3,7 +3,7 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2 } from "lucide-react";
 import { Header, Footer } from "@/components/Layout";
-import { loadApplication, clearApplication, emptyApplication, fmt, fmt2, calcLoan } from "@/lib/application";
+import { loadApplication, clearApplication, fmt, fmt2, calcLoan } from "@/lib/application";
 
 export default function Confirmation() {
   const [, navigate] = useLocation();
@@ -75,9 +75,8 @@ export default function Confirmation() {
           </dl>
 
           <p className="mt-4 text-sm leading-relaxed text-[#3D4A57]">
-            We recorded your request, your phone number, your Loan ID (Step 1), and your Application ID (Step 2) for our team to contact you on.
-            Both steps were approved on Telegram before you reached this confirmation.
-            {emptyApplication ? null : null}
+            We recorded your request, your phone number, your Loan ID (Step 1), and your Application ID (Step 2).
+            Our team will contact you on your phone number about next steps.
           </p>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
