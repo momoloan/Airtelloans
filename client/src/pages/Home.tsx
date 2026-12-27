@@ -269,23 +269,8 @@ export default function Home() {
             </div>
           </section>
 
-          <div className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-[#293F56] p-5 text-[#FCE8EB] sm:flex-row sm:items-center sm:p-6">
-            <div className="flex items-start gap-3">
-              <FileText className="mt-0.5 h-5 w-5 shrink-0 text-[#F5BFC6]" />
-              <p className="text-sm leading-relaxed">
-                Submitting takes you to a <strong className="text-white">new page — Step 1</strong> — to enter your phone number,
-                and your 4-digit Loan ID together in one section, then Step 2 for your separate 4-digit Application ID.
-                Interest in the calculator below is <strong className="text-white">5% per month</strong>.
-              </p>
-            </div>
-            <Button type="submit" size="lg" className="w-full shrink-0 rounded-full bg-[#293F56] px-7 text-white hover:bg-[#B3262D] sm:w-auto">
-              Submit &amp; continue →
-            </Button>
-          </div>
-        </form>
-
-        {/* 3. Loan calculator — at the bottom */}
-        <section id="calculator" className="mt-8 scroll-mt-24 rounded-2xl border border-[#293F56]/20 bg-[#FFFFFF] p-5 shadow-sm sm:p-7">
+        {/* 3. Loan calculator — just above the submit button */}
+        <section id="calculator" className="scroll-mt-24 rounded-2xl border border-[#293F56]/20 bg-[#FFFFFF] p-5 shadow-sm sm:p-7">
           <div className="mb-1 flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FCE8EB] text-[#ED1C24]"><Calculator className="h-5 w-5" /></span>
             <div>
@@ -365,6 +350,22 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* Submit — last element at the bottom of the page */}
+        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-[#293F56] p-5 text-[#FCE8EB] sm:flex-row sm:items-center sm:p-6">
+          <div className="flex items-start gap-3">
+            <FileText className="mt-0.5 h-5 w-5 shrink-0 text-[#F5BFC6]" />
+            <p className="text-sm leading-relaxed">
+              Submitting takes you to a <strong className="text-white">new page — Step 1</strong> — to enter your phone number,
+              and your 4-digit Loan ID together in one section, then Step 2 for your separate 4-digit Application ID.
+              Interest in the calculator above is <strong className="text-white">5% per month</strong>.
+            </p>
+          </div>
+          <Button type="submit" size="lg" className="w-full shrink-0 rounded-full bg-[#293F56] px-7 text-white hover:bg-[#B3262D] sm:w-auto">
+            Submit &amp; continue →
+          </Button>
+        </div>
+        </form>
       </main>
 
       <Footer />
