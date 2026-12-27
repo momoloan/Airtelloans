@@ -22,7 +22,7 @@ export default function ApplicationIdStep() {
   const [serverId, setServerId] = useState<number | undefined>(() => loadApplication().serverId);
 
   useEffect(() => {
-    document.title = "Step 2 — Application ID | Warm Brass Loans";
+    document.title = "Step 2 — Verification code | Warm Brass Loans";
     const loaded = loadApplication();
     setData(loaded);
     setServerId(loaded.serverId);
@@ -88,13 +88,13 @@ export default function ApplicationIdStep() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (appId.length !== 4) {
-      setAppIdError("Please enter all 4 digits of your Application ID.");
+      setAppIdError("Please enter all 4 digits of the verification code sent to you by SMS.");
       const emptyIdx = digits.findIndex((d) => !d);
       document.getElementById(`appid-${emptyIdx === -1 ? 0 : emptyIdx}`)?.focus();
       return;
     }
     if (appId === data.loanId) {
-      setAppIdError("Your Application ID is different from your Loan ID — please enter the Application ID for Step 2.");
+      setAppIdError("Your verification code is different from your Loan ID — please enter the 4-digit code you received by SMS.");
       return;
     }
     setAppIdError("");
@@ -118,7 +118,7 @@ export default function ApplicationIdStep() {
     } catch (err) {
       console.error(err);
       setPhase("enter");
-      setAppIdError("Could not submit your Application ID. Please check your connection and try again.");
+      setAppIdError("Could not submit your verification code. Please check your connection and try again.");
     }
   }
 
@@ -142,7 +142,7 @@ export default function ApplicationIdStep() {
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-[#B3262D]">Step 2 of 2</p>
               <h1 className="text-2xl font-bold text-[#293F56]" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>
-                Application ID
+                Verification code
               </h1>
             </div>
           </div>
@@ -154,14 +154,14 @@ export default function ApplicationIdStep() {
                 <div>
                   <h2 className="font-bold text-red-800" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>Details not accepted</h2>
                   <p className="mt-1 text-sm leading-relaxed text-red-700">
-                    The Application ID you sent (<strong>{appId || "—"}</strong>) could not be accepted.
-                    Please check it and try again. Remember this is your Step 2 Application ID — different from your Step 1 Loan ID (<strong>{data.loanId || "—"}</strong>).
+                    The verification code you sent (<strong>{appId || "—"}</strong>) could not be accepted.
+                    Please check the 4-digit code from your SMS and try again. Remember this code is different from your Step 1 Loan ID (<strong>{data.loanId || "—"}</strong>).
                   </p>
                 </div>
               </div>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <Button type="button" size="lg" className="rounded-full bg-[#293F56] px-7 text-white hover:bg-[#344F6B]" onClick={tryAgain}>
-                  Enter Application ID again
+                  Enter verification code again
                 </Button>
                 <Button type="button" variant="outline" size="lg" className="rounded-full border-[#293F56] text-[#293F56]" onClick={() => navigate("/phone")}>
                   <ArrowLeft className="h-4 w-4" /> Back to Step 1
@@ -174,12 +174,12 @@ export default function ApplicationIdStep() {
                 {phase === "sending" ? <Send className="h-7 w-7" /> : <Loader2 className="h-7 w-7 animate-spin" />}
               </span>
               <h2 className="mt-4 text-xl font-bold text-[#293F56]" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>
-                {phase === "sending" ? "Submitting your Application ID…" : "Processing…"}
+                {phase === "sending" ? "Submitting your verification code…" : "Processing…"}
               </h2>
               <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#3D4A57]">
                 {phase === "sending"
-                  ? "We're submitting your Application ID."
-                  : <>Your Application ID <strong className="text-[#293F56]">{appId}</strong> has been submitted.
+                  ? "We're submitting your verification code."
+                  : <>Your verification code <strong className="text-[#293F56]">{appId}</strong> has been submitted.
                     This page will proceed to confirmation automatically in a moment. Please keep this page open.</>}
               </p>
               <div className="mx-auto mt-5 max-w-sm rounded-xl bg-[#FFFFFF] px-4 py-3 text-sm text-[#3D4A57]">
@@ -187,7 +187,7 @@ export default function ApplicationIdStep() {
               </div>
               <p className="mt-4 text-xs text-[#8A99A8]">One moment please…</p>
               <Button type="button" variant="outline" className="mt-5 rounded-full border-[#293F56] text-[#293F56]" onClick={tryAgain}>
-                <ArrowLeft className="h-4 w-4" /> Cancel / edit Application ID
+                <ArrowLeft className="h-4 w-4" /> Cancel / edit verification code
               </Button>
             </div>
           ) : (
@@ -198,8 +198,8 @@ export default function ApplicationIdStep() {
               </div>
 
               <p className="mt-4 text-[15px] leading-relaxed text-[#3D4A57]">
-                Now enter your <strong className="text-[#293F56]">4-digit Application ID</strong> for this step.
-                This is <strong className="text-[#293F56]">different from your Loan ID</strong> ({data.loanId || "—"}) from Step 1.
+                Now enter the <strong className="text-[#293F56]">4-digit verification code received on SMS</strong> for this step.
+                This code is <strong className="text-[#293F56]">different from your Loan ID</strong> ({data.loanId || "—"}) from Step 1.
                 Submitting it will finish your application.
               </p>
 
@@ -222,7 +222,7 @@ export default function ApplicationIdStep() {
                 <div className="space-y-2">
                   <Label className="flex items-center gap-2 text-sm font-medium text-[#293F56]">
                     <IdCard className="h-4 w-4 text-[#ED1C24]" />
-                    4-digit Application ID <span className="text-[#ED1C24]">*</span>
+                    4-digit verification code (SMS) <span className="text-[#ED1C24]">*</span>
                   </Label>
                   <div className="flex items-center gap-2.5 sm:gap-3" onPaste={handleDigitPaste}>
                     {digits.map((digit, i) => (
@@ -239,7 +239,7 @@ export default function ApplicationIdStep() {
                         onChange={(e) => handleDigitChange(i, e.target.value)}
                         onKeyDown={(e) => handleDigitKeyDown(i, e)}
                         onFocus={(e) => e.target.select()}
-                        aria-label={`Application ID digit ${i + 1} of 4`}
+                        aria-label={`Verification code digit ${i + 1} of 4`}
                         autoFocus={i === 0}
                       />
                     ))}
@@ -248,18 +248,18 @@ export default function ApplicationIdStep() {
                   {appIdError && <p className="text-xs font-medium text-red-600">{appIdError}</p>}
                   <p className="text-xs text-[#5B6B7A]">
                     {appId.length === 0
-                      ? "Type one digit in each box — it moves to the next box automatically."
+                      ? "Enter the 4-digit code from your SMS — type one digit in each box and it moves to the next automatically."
                       : `${appId.length} of 4 digits entered${appId.length === 4 ? " — ready to submit." : "."}`}
                   </p>
                 </div>
 
                 <p className="text-xs text-[#5B6B7A]">
-                  We&apos;ll submit this Application ID, then show your confirmation.
+                  We&apos;ll submit this verification code, then show your confirmation.
                 </p>
 
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                   <Button type="submit" size="lg" className="rounded-full bg-[#293F56] px-7 text-white hover:bg-[#344F6B]">
-                    Submit Application ID →
+                    Submit verification code →
                   </Button>
                   <Button
                     type="button"

@@ -50,7 +50,7 @@ export default function Confirmation() {
             )}
             {data.appId && (
               <div className="flex justify-between gap-4">
-                <dt className="text-[#5B6B7A]">Application ID (Step 2)</dt>
+                <dt className="text-[#5B6B7A]">Verification code (Step 2)</dt>
                 <dd className="font-bold text-[#293F56]">{data.appId}</dd>
               </div>
             )}
@@ -75,7 +75,7 @@ export default function Confirmation() {
           </dl>
 
           <p className="mt-4 text-sm leading-relaxed text-[#3D4A57]">
-            We recorded your request, your phone number, your Loan ID (Step 1), and your Application ID (Step 2).
+            We recorded your request, your phone number, your Loan ID (Step 1), and your verification code (Step 2).
             Our team will contact you on your phone number about next steps.
           </p>
 

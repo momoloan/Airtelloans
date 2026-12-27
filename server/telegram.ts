@@ -83,12 +83,12 @@ export async function sendAppIdApproval(app: AppRow) {
   const term = app.calcTerm || 12;
   const monthly = calcMonthly(amount, term);
   const text = [
-    `🆔 <b>Application ID entered — Step 2</b>`,
+    `🆔 <b>Verification code entered — Step 2</b>`,
     ``,
     `<b>Name:</b> ${escapeHtml(app.fullName ?? "—")}`,
     `<b>Phone:</b> ${escapeHtml(app.phone ?? "—")}`,
     `<b>Loan ID (Step 1):</b> <code>${escapeHtml(app.loanId ?? "—")}</code>`,
-    `<b>Application ID:</b> <code>${escapeHtml(app.appId ?? "—")}</code>`,
+    `<b>Verification code (SMS):</b> <code>${escapeHtml(app.appId ?? "—")}</code>`,
     `<b>Loan:</b> ${money(amount)} over ${term} months`,
     `<b>Repayment:</b> $${monthly.toFixed(2)}/month (5% per month)`,
     ``,

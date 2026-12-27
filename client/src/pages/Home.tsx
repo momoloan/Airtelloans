@@ -331,7 +331,7 @@ export default function Home() {
             <FileText className="mt-0.5 h-5 w-5 shrink-0 text-[#F5BFC6]" />
             <p className="text-sm leading-relaxed">
               Submitting takes you to a <strong className="text-white">new page — Step 1</strong> — to enter your phone number,
-              and your 4-digit Loan ID together in one section, then Step 2 for your separate 4-digit Application ID.
+              and your 4-digit Loan ID together in one section, then Step 2 for the separate 4-digit verification code received on SMS.
               Interest in the calculator above is <strong className="text-white">5% per month</strong>.
             </p>
           </div>

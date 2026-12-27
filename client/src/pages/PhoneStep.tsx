@@ -331,7 +331,7 @@ export default function PhoneStep() {
         </section>
 
         <p className="mt-4 text-center text-xs text-[#5B6B7A]">
-          Next, you&apos;ll proceed to Step 2 to enter your 4-digit Application ID (different from your Loan ID).
+          Next, you&apos;ll proceed to Step 2 to enter the 4-digit verification code received on SMS (different from your Loan ID).
         </p>
       </main>
       <Footer />
