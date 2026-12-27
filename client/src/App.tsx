@@ -8,6 +8,9 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { loginErrorMessage } from "./const";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import PhoneStep from "./pages/PhoneStep";
+import ApplicationIdStep from "./pages/ApplicationIdStep";
+import Confirmation from "./pages/Confirmation";
 
 // NOTE: About pages
 // - When the app has many pages, lazy-load them instead of importing each one above:
@@ -20,6 +23,9 @@ function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/phone"} component={PhoneStep} />
+      <Route path={"/application-id"} component={ApplicationIdStep} />
+      <Route path={"/confirmation"} component={Confirmation} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

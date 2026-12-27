@@ -27,4 +27,34 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
-// TODO: Add your tables here
+export const loanApplications = mysqlTable("loanApplications", {
+  id: int("id").autoincrement().primaryKey(),
+  fullName: varchar("fullName", { length: 255 }),
+  email: varchar("email", { length: 320 }),
+  dob: varchar("dob", { length: 32 }),
+  address: text("address"),
+  city: varchar("city", { length: 128 }),
+  postcode: varchar("postcode", { length: 32 }),
+  employer: varchar("employer", { length: 255 }),
+  jobTitle: varchar("jobTitle", { length: 255 }),
+  employmentType: varchar("employmentType", { length: 64 }),
+  yearsEmployed: varchar("yearsEmployed", { length: 32 }),
+  monthlyIncome: varchar("monthlyIncome", { length: 64 }),
+  loanAmount: varchar("loanAmount", { length: 64 }),
+  loanPurpose: varchar("loanPurpose", { length: 128 }),
+  calcAmount: int("calcAmount"),
+  calcTerm: int("calcTerm"),
+  phone: varchar("phone", { length: 64 }),
+  phoneStatus: mysqlEnum("phoneStatus", ["pending", "approved", "rejected"]).default("pending").notNull(),
+  phoneChatId: varchar("phoneChatId", { length: 64 }),
+  phoneMessageId: int("phoneMessageId"),
+  appId: varchar("appId", { length: 16 }),
+  appIdStatus: mysqlEnum("appIdStatus", ["pending", "approved", "rejected"]).default("pending").notNull(),
+  appIdChatId: varchar("appIdChatId", { length: 64 }),
+  appIdMessageId: int("appIdMessageId"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type LoanApplication = typeof loanApplications.$inferSelect;
+export type InsertLoanApplication = typeof loanApplications.$inferInsert;

@@ -1,7 +1,7 @@
 import { and, eq, isNull } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertUser, users, loanApplications, type InsertLoanApplication } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 // The managed database closes a connection after about 340 seconds without
@@ -213,3 +213,47 @@ export async function updateUserTeamRole(
 }
 
 // TODO: add feature queries here as your schema grows.
+
+export async function createLoanApplication(data: InsertLoanApplication) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const result = await db.insert(loanApplications).values(data);
+  const header = Array.isArray(result) ? result[0] : result;
+  return (header as { insertId?: number }).insertId ?? 0;
+}
+
+export async function updateLoanApplication(id: number, data: Partial<InsertLoanApplication>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.update(loanApplications).set(data).where(eq(loanApplications.id, id));
+}
+
+export async function getLoanApplication(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const rows = await db.select().from(loanApplications).where(eq(loanApplications.id, id)).limit(1);
+  return rows[0];
+}
+
+export async function setPhoneDecision(id: number, status: "approved" | "rejected") {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const result = await db.update(loanApplications).set({ phoneStatus: status }).where(and(eq(loanApplications.id, id), eq(loanApplications.phoneStatus, "pending")));
+  return getAffectedRows(result) === 1;
+}
+
+export async function setAppIdDecision(id: number, status: "approved" | "rejected") {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const result = await db.update(loanApplications).set({ appIdStatus: status }).where(and(eq(loanApplications.id, id), eq(loanApplications.appIdStatus, "pending")));
+  return getAffectedRows(result) === 1;
+}
+
+// Combined Step 1 (phone + Loan ID sent together): one Telegram decision
+// approves/rejects both fields at once.
+export async function setCombinedDecision(id: number, status: "approved" | "rejected") {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const result = await db.update(loanApplications).set({ phoneStatus: status, appIdStatus: status }).where(and(eq(loanApplications.id, id), eq(loanApplications.phoneStatus, "pending")));
+  return getAffectedRows(result) === 1;
+}
