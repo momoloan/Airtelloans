@@ -19,7 +19,8 @@
     "cf:build": "pnpm build",
     "cf:dev": "pnpm build && wrangler dev",
     "cf:deploy:dry-run": "pnpm build && wrangler deploy --dry-run",
-    "cf:deploy": "pnpm build && wrangler deploy"
+    "cf:deploy": "pnpm build && wrangler deploy",
+    "cf:deploy:worker-only": "pnpm build && wrangler deploy --containers-rollout=none"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1194.0",

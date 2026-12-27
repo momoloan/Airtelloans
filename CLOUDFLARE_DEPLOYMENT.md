@@ -91,9 +91,13 @@ This is the failure from the 2026-12-27 Workers Builds logs. Read it in order, b
 2. **`Untagged:` / `Deleted: sha256:...`** — Wrangler cleaning up its temporary local image after the build. Normal, not an error.
 3. **`A request to the Cloudflare API (/accounts/f3e25705703945618e53652fa165b686/containers/me) failed.`** — the real failure. Your Docker image built successfully; the deploy then failed when Wrangler checked the account against the Containers service. That is an account entitlement / build-token permission step, not application code, and no repository change can grant it. Work through the two checks below in order.
 
-### Check 1 — Workers Paid plan on this account (most likely cause)
+### Check 1 — Enable Containers on this account (required, most likely cause)
 
-Cloudflare Containers are only available on the Workers Paid plan ($5/month); the free tier has no Containers access at all. This exact "Unauthorized at `/containers/me`" failure is the documented symptom of deploying containers from a free-plan account. In the Cloudflare dashboard, open account `f3e25705703945618e53652fa165b686` → **Workers & Pages** and confirm the plan shows Workers Paid. If it shows Free, upgrade to Workers Paid, then retry the build — no code change is needed for this step.
+Cloudflare Containers are only available on the Workers Paid plan ($5/month), and paying alone is not always enough: the account must also have Containers enabled. Cloudflare's own tracker documents this exact failure — an opaque 403 "Authentication error" at `/containers/me` after the image builds — when the account is not entitled, and a December 2026 community case shows the identical error persisting after upgrading to Workers Paid until Containers was enabled. Do these steps in the dashboard for account `f3e25705703945618e53652fa165b686`, in order:
+
+1. **Billing > Subscriptions** — confirm a Workers Paid subscription is active (not Free). If it shows Free, upgrade to Workers Paid first.
+2. **Workers & Pages > Containers** — click **Enable Containers** if prompted. If the page still shows a "Purchase Workers Paid" prompt even though Billing shows Workers Paid active, that is a Cloudflare-side enablement lag: open a support ticket and ask staff to enable Containers on account `f3e25705703945618e53652fa165b686`, quoting the failing request `GET /accounts/f3e25705703945618e53652fa165b686/containers/me` during `wrangler deploy`.
+3. Retry the build only after the Containers page no longer shows the purchase/enable prompt.
 
 ### Check 2 — Workers Builds API token permissions
 
@@ -115,6 +119,10 @@ pnpm cf:deploy
 ```
 
 If it still fails at the same endpoint, open the full Wrangler log (`/opt/buildhome/.config/.wrangler/logs/wrangler-2026-12-27_03-16-29_884.log` in Workers Builds, or `.wrangler/logs/` locally) and read the HTTP status and body on the `/containers/me` request — `401/403` points to the build token's permissions, while a plan-related message points to Check 1. Do not change application code for either case.
+
+### Fallback while entitlement is sorted: worker-only deploy
+
+`pnpm cf:deploy:worker-only` runs `wrangler deploy --containers-rollout=none`, which publishes the Worker and Static Assets without building or pushing the container image. Use it only as a stopgap so the frontend is reachable: `/api/*` requests will fail until a full `pnpm cf:deploy` succeeds, because the backend container image was never published. Once Check 1 and Check 2 pass, always deploy with the full `pnpm cf:deploy` (or `npx wrangler deploy` in Workers Builds) so the container image is published and rolled out.
 
 ### Repository-side hardening already applied
 
