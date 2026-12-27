@@ -75,23 +75,23 @@ export const telegramRouter = router({
     }),
 
   // Combined Step 1: phone number + 4-digit Loan ID in one section, one approval.
+  // The Loan ID is stored in its own loanId column — Step 2's Application ID
+  // (appId / appIdStatus) is separate and untouched here.
   submitPhoneAndLoanId: publicProcedure
     .input(z.object({ id: z.number(), phone: z.string().min(1), appId: z.string().length(4) }))
     .mutation(async ({ input }) => {
       if (!isTelegramConfigured()) {
         await updateLoanApplication(input.id, {
           phone: input.phone,
-          appId: input.appId,
+          loanId: input.appId,
           phoneStatus: "approved",
-          appIdStatus: "approved",
         });
         return { telegram: false as const };
       }
       await updateLoanApplication(input.id, {
         phone: input.phone,
-        appId: input.appId,
+        loanId: input.appId,
         phoneStatus: "pending",
-        appIdStatus: "pending",
       });
       const app = await getLoanApplication(input.id);
       if (!app) throw new TRPCError({ code: "NOT_FOUND", message: "Application not found" });
@@ -103,6 +103,8 @@ export const telegramRouter = router({
       return { telegram: true as const };
     }),
 
+  // Step 2: separate 4-digit Application ID (different from the Step 1 Loan ID),
+  // with its own Telegram Approve / Reject.
   submitAppId: publicProcedure
     .input(z.object({ id: z.number(), appId: z.string().length(4) }))
     .mutation(async ({ input }) => {

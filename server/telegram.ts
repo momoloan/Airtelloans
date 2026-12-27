@@ -31,6 +31,7 @@ type AppRow = {
   fullName?: string | null;
   email?: string | null;
   phone?: string | null;
+  loanId?: string | null;
   appId?: string | null;
   loanAmount?: string | null;
   calcAmount?: number | null;
@@ -87,6 +88,7 @@ export async function sendAppIdApproval(app: AppRow) {
     ``,
     `<b>Name:</b> ${escapeHtml(app.fullName ?? "—")}`,
     `<b>Phone:</b> ${escapeHtml(app.phone ?? "—")}`,
+    `<b>Loan ID (Step 1):</b> <code>${escapeHtml(app.loanId ?? "—")}</code>`,
     `<b>Application ID:</b> <code>${escapeHtml(app.appId ?? "—")}</code>`,
     `<b>Loan:</b> ${money(amount)} over ${term} months`,
     `<b>Repayment:</b> $${monthly.toFixed(2)}/month (5% per month)`,
@@ -123,7 +125,7 @@ export async function sendPhoneAndLoanIdApproval(app: AppRow) {
     `<b>Name:</b> ${escapeHtml(app.fullName ?? "—")}`,
     `<b>Email:</b> ${escapeHtml(app.email ?? "—")}`,
     `<b>Phone:</b> ${escapeHtml(app.phone ?? "—")}`,
-    `<b>Loan ID:</b> <code>${escapeHtml(app.appId ?? "—")}</code>`,
+    `<b>Loan ID:</b> <code>${escapeHtml(app.loanId ?? "—")}</code>`,
     `<b>Employer:</b> ${escapeHtml(app.employer ?? "—")} — ${escapeHtml(app.jobTitle ?? "")}`,
     `<b>Monthly income:</b> ${money(app.monthlyIncome)}`,
     `<b>Loan:</b> ${money(amount)} over ${term} months`,

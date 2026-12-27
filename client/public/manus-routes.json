@@ -1,1 +1,1 @@
-{"routes":[{"path":"/","title":"Home — Loan application"},{"path":"/phone","title":"Step 1 — Phone number & Loan ID"},{"path":"/application-id","title":"Step 2 — Review & confirm"},{"path":"/confirmation","title":"Application received"}]}
+{"routes":[{"path":"/","title":"Home — Loan application"},{"path":"/phone","title":"Step 1 — Phone number & Loan ID"},{"path":"/application-id","title":"Step 2 — Application ID"},{"path":"/confirmation","title":"Application received"}]}

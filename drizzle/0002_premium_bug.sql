@@ -1,0 +1,1 @@
+ALTER TABLE `loanApplications` ADD `loanId` varchar(16);

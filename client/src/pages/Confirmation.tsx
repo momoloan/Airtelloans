@@ -42,9 +42,15 @@ export default function Confirmation() {
           </div>
 
           <dl className="mt-6 space-y-3 rounded-xl bg-[#F7F1E3] p-5 text-sm">
+            {data.loanId && (
+              <div className="flex justify-between gap-4">
+                <dt className="text-stone-500">Loan ID (Step 1)</dt>
+                <dd className="font-bold text-[#492D43]">{data.loanId}</dd>
+              </div>
+            )}
             {data.appId && (
               <div className="flex justify-between gap-4">
-                <dt className="text-stone-500">Loan ID</dt>
+                <dt className="text-stone-500">Application ID (Step 2)</dt>
                 <dd className="font-bold text-[#492D43]">{data.appId}</dd>
               </div>
             )}
@@ -69,8 +75,8 @@ export default function Confirmation() {
           </dl>
 
           <p className="mt-4 text-sm leading-relaxed text-stone-600">
-            We recorded your request, your phone number, and your Loan ID for our team to contact you on.
-            Your phone number and Loan ID were approved in Step 1 before you reached this confirmation.
+            We recorded your request, your phone number, your Loan ID (Step 1), and your Application ID (Step 2) for our team to contact you on.
+            Both steps were approved on Telegram before you reached this confirmation.
             {emptyApplication ? null : null}
           </p>
 

@@ -13,6 +13,7 @@ export type LoanApplicationData = {
   loanAmount: string;
   loanPurpose: string;
   phone: string;
+  loanId: string;
   appId: string;
   calcAmount: number;
   calcTerm: number;
@@ -34,6 +35,7 @@ export const emptyApplication: LoanApplicationData = {
   loanAmount: "10000",
   loanPurpose: "",
   phone: "",
+  loanId: "",
   appId: "",
   calcAmount: 10000,
   calcTerm: 12,

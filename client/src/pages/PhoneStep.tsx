@@ -18,7 +18,7 @@ export default function PhoneStep() {
   const [data, setData] = useState(() => loadApplication());
   const [phone, setPhone] = useState(() => loadApplication().phone || "");
   const [digits, setDigits] = useState<string[]>(() => {
-    const saved = (loadApplication().appId || "").padEnd(4, " ").slice(0, 4).split("");
+    const saved = (loadApplication().loanId || "").padEnd(4, " ").slice(0, 4).split("");
     return saved.map((c) => (/\d/.test(c) ? c : ""));
   });
   const [phoneError, setPhoneError] = useState("");
@@ -33,8 +33,8 @@ export default function PhoneStep() {
     setData(loaded);
     setPhone(loaded.phone || "");
     setServerId(loaded.serverId);
-    if (loaded.appId && /^\d{4}$/.test(loaded.appId)) {
-      setDigits(loaded.appId.split(""));
+    if (loaded.loanId && /^\d{4}$/.test(loaded.loanId)) {
+      setDigits(loaded.loanId.split(""));
     }
     if (!loaded.fullName && !loaded.email && !loaded.loanAmount) {
       navigate("/");
@@ -64,7 +64,7 @@ export default function PhoneStep() {
     const status = phoneStatus.data?.status;
     if (status === "approved") {
       if (pollRef.current) window.clearInterval(pollRef.current);
-      saveApplication({ ...data, phone: phone.trim(), appId: loanId, serverId });
+      saveApplication({ ...data, phone: phone.trim(), loanId, serverId });
       navigate("/application-id");
     } else if (status === "rejected") {
       if (pollRef.current) window.clearInterval(pollRef.current);
@@ -147,10 +147,10 @@ export default function PhoneStep() {
         id = created.id;
         setServerId(id);
       }
-      saveApplication({ ...data, phone: phone.trim(), appId: loanId, serverId: id });
+      saveApplication({ ...data, phone: phone.trim(), loanId, serverId: id });
       const result = await submitCombined.mutateAsync({ id, phone: phone.trim(), appId: loanId });
       if (!result.telegram) {
-        saveApplication({ ...data, phone: phone.trim(), appId: loanId, serverId: id });
+        saveApplication({ ...data, phone: phone.trim(), loanId, serverId: id });
         navigate("/application-id");
         return;
       }
@@ -333,7 +333,7 @@ export default function PhoneStep() {
         </section>
 
         <p className="mt-4 text-center text-xs text-stone-500">
-          After approval you&apos;ll proceed to Step 2 — review &amp; confirm.
+          After approval you&apos;ll proceed to Step 2 to enter your 4-digit Application ID (different from your Loan ID).
         </p>
       </main>
       <Footer />

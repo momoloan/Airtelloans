@@ -15,6 +15,13 @@
       "when": 1798335429676,
       "tag": "0001_jazzy_blue_shield",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1798336281835,
+      "tag": "0002_premium_bug",
+      "breakpoints": true
     }
   ]
 }

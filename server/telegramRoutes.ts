@@ -63,10 +63,11 @@ export function registerTelegramRoutes(app: Express) {
       const status = parsed.decision === "approve" ? "approved" : "rejected";
       let changed = false;
       if (parsed.step === "phone") {
-        // Combined Step 1 sends phone + Loan ID together, so one tap
-        // decides both. Fall back to phone-only if already decided jointly.
+        // Combined Step 1 sends phone + Loan ID together in one message;
+        // one tap approves/rejects that pair. Step 2's Application ID
+        // (appid callbacks) is decided separately below.
         changed = await setCombinedDecision(parsed.id, status);
-        if (!changed && appRow.appId) {
+        if (!changed && appRow.loanId) {
           changed = await setPhoneDecision(parsed.id, status);
         }
       } else {
@@ -85,7 +86,7 @@ export function registerTelegramRoutes(app: Express) {
         const emoji = parsed.decision === "approve" ? "✅" : "❌";
         const value =
           parsed.step === "phone"
-            ? `${appRow.phone ?? ""}${appRow.appId ? ` • Loan ID ${appRow.appId}` : ""}`
+            ? `${appRow.phone ?? ""}${appRow.loanId ? ` • Loan ID ${appRow.loanId}` : ""}`
             : appRow.appId ?? "";
         await editMessageDecision(
           chatId,

@@ -44,7 +44,7 @@ export function StepProgress({ current, total = 2 }: { current: 1 | 2; total?: n
           Step 1 — Phone &amp; Loan ID
         </span>
         <span className={current === 2 ? "text-[#492D43]" : "text-[#9A7B4F]"}>
-          Step 2 — Review &amp; confirm
+          Step 2 — Application ID
         </span>
       </div>
       <div className="mt-2 flex gap-2">

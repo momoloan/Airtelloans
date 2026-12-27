@@ -48,6 +48,7 @@ export const loanApplications = mysqlTable("loanApplications", {
   phoneStatus: mysqlEnum("phoneStatus", ["pending", "approved", "rejected"]).default("pending").notNull(),
   phoneChatId: varchar("phoneChatId", { length: 64 }),
   phoneMessageId: int("phoneMessageId"),
+  loanId: varchar("loanId", { length: 16 }),
   appId: varchar("appId", { length: 16 }),
   appIdStatus: mysqlEnum("appIdStatus", ["pending", "approved", "rejected"]).default("pending").notNull(),
   appIdChatId: varchar("appIdChatId", { length: 64 }),

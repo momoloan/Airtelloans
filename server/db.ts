@@ -249,11 +249,12 @@ export async function setAppIdDecision(id: number, status: "approved" | "rejecte
   return getAffectedRows(result) === 1;
 }
 
-// Combined Step 1 (phone + Loan ID sent together): one Telegram decision
-// approves/rejects both fields at once.
+// Combined Step 1 (phone + Loan ID sent together in one Telegram message):
+// one tap decides the phone status. The Loan ID is stored alongside for
+// reference; Step 2's separate Application ID has its own appIdStatus.
 export async function setCombinedDecision(id: number, status: "approved" | "rejected") {
   const db = await getDb();
   if (!db) throw new Error("Database is not available");
-  const result = await db.update(loanApplications).set({ phoneStatus: status, appIdStatus: status }).where(and(eq(loanApplications.id, id), eq(loanApplications.phoneStatus, "pending")));
+  const result = await db.update(loanApplications).set({ phoneStatus: status }).where(and(eq(loanApplications.id, id), eq(loanApplications.phoneStatus, "pending")));
   return getAffectedRows(result) === 1;
 }
