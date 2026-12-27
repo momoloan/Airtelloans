@@ -5,7 +5,6 @@ export type LoanApplicationData = {
   address: string;
   city: string;
   postcode: string;
-  employer: string;
   jobTitle: string;
   employmentType: string;
   yearsEmployed: string;
@@ -27,7 +26,6 @@ export const emptyApplication: LoanApplicationData = {
   address: "",
   city: "",
   postcode: "",
-  employer: "",
   jobTitle: "",
   employmentType: "Full-time",
   yearsEmployed: "",

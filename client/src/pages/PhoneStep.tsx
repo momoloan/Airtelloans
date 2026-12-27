@@ -134,7 +134,6 @@ export default function PhoneStep() {
           address: data.address,
           city: data.city,
           postcode: data.postcode,
-          employer: data.employer,
           jobTitle: data.jobTitle,
           employmentType: data.employmentType,
           yearsEmployed: data.yearsEmployed,

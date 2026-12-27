@@ -34,7 +34,6 @@ type FormState = {
   address: string;
   city: string;
   postcode: string;
-  employer: string;
   jobTitle: string;
   employmentType: string;
   monthlyIncome: string;
@@ -81,7 +80,6 @@ export default function Home() {
     address: saved.address || "",
     city: saved.city || "",
     postcode: saved.postcode || "",
-    employer: saved.employer || "",
     jobTitle: saved.jobTitle || "",
     employmentType: saved.employmentType || "Full-time",
     monthlyIncome: saved.monthlyIncome || "",
@@ -123,7 +121,6 @@ export default function Home() {
     if (!/^\S+@\S+\.\S+$/.test(form.email)) er.email = "Please enter a valid email";
     if (!form.address.trim()) er.address = "Please enter your address";
     if (!form.city.trim()) er.city = "Please enter your city";
-    if (!form.employer.trim()) er.employer = "Please enter your employer";
     if (!form.jobTitle.trim()) er.jobTitle = "Please enter your job title";
     if (!form.monthlyIncome || Number(form.monthlyIncome) <= 0)
       er.monthlyIncome = "Please enter your monthly income";
@@ -226,10 +223,6 @@ export default function Home() {
               </div>
             </div>
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field label="Employer name" required>
-                <Input className={inputCls} placeholder="Company name" value={form.employer} onChange={set("employer")} autoComplete="organization" />
-                {errors.employer && <p className="text-xs font-medium text-red-600">{errors.employer}</p>}
-              </Field>
               <Field label="Job title" required>
                 <Input className={inputCls} placeholder="e.g. Office Manager" value={form.jobTitle} onChange={set("jobTitle")} />
                 {errors.jobTitle && <p className="text-xs font-medium text-red-600">{errors.jobTitle}</p>}
