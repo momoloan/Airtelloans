@@ -4,34 +4,17 @@
   "account_id": "f3e25705703945618e53652fa165b686",
   "main": "cloudflare/worker.ts",
   "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
   "observability": {
     "enabled": true
   },
-  "containers": [
+  "hyperdrive": [
     {
-      "class_name": "LoanAppContainer",
-      "scheduling_policy": "durable_object",
-      "images": {
-        "base": {
-          "dockerfile": "./Dockerfile"
-        }
-      }
+      "binding": "DB",
+      "id": "REPLACE_WITH_HYPERDRIVE_ID",
+      "localConnectionString": "mysql://user:password@host:3306/database"
     }
   ],
-  "durable_objects": {
-    "bindings": [
-      {
-        "name": "LOAN_APP_CONTAINER",
-        "class_name": "LoanAppContainer"
-      }
-    ]
-  },
-  "exports": {
-    "LoanAppContainer": {
-      "type": "durable-object",
-      "storage": "sqlite"
-    }
-  },
   "assets": {
     "directory": "./dist/public",
     "binding": "ASSETS",

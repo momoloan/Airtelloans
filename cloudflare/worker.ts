@@ -1,22 +1,45 @@
-import { DurableObject } from "cloudflare:workers";
+import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
+import { appRouter } from "../server/routers";
+import { setRuntimeEnv, ENV } from "../server/_core/env";
+import { publicPlatformScript } from "../server/_core/publicConfig";
+import {
+  getLoanApplication,
+  setPhoneDecision,
+  setAppIdDecision,
+  setCombinedDecision,
+} from "../server/db";
+import {
+  answerCallback,
+  editMessageDecision,
+  getWebhookInfo,
+  setWebhook,
+  isTelegramConfigured,
+} from "../server/telegram";
 
 /**
- * Cloudflare entrypoint for Airtel Loans.
+ * Cloudflare entrypoint for Airtel Loans (default deploy path).
+ *
+ * This Worker runs the existing backend natively on Workers — no Cloudflare
+ * Container is involved, so `wrangler deploy` never calls the
+ * `/accounts/<id>/containers/me` endpoint that rejected this account.
  *
  * - Static frontend (dist/public) is served by Workers Static Assets.
- * - All /api/* requests (tRPC + Telegram webhook) are forwarded to a
- *   single Cloudflare Container running the existing Express server
- *   from ./Dockerfile. Backend logic, APIs and DB connections are
- *   unchanged — only the hosting environment differs.
+ * - `/api/trpc/*` is served by the existing tRPC appRouter.
+ * - `/api/telegram/*` keeps the existing Approve/Reject webhook flow.
+ * - MySQL is reached over TCP via Hyperdrive (env.DB), with DATABASE_URL
+ *   as the fallback for local `wrangler dev`.
+ *
+ * Backend logic, APIs and the database schema are unchanged — only the
+ * hosting runtime differs from the Express server in server/_core/index.ts,
+ * which remains the local-dev / optional Docker path.
  *
  * Secrets (TELEGRAM_*, DATABASE_URL) are set with `wrangler secret put`
- * and passed into the container when it starts. They are never committed.
+ * and are never committed.
  */
 
-const CONTAINER_PORT = 3000;
-const INACTIVITY_TIMEOUT_MS = 5 * 60 * 1000;
-
-interface ContainerEnv {
+interface Env {
+  ASSETS: Fetcher;
+  DB?: Hyperdrive;
   DATABASE_URL?: string;
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
@@ -25,112 +48,187 @@ interface ContainerEnv {
   PORT?: string;
 }
 
-interface Env extends ContainerEnv {
-  LOAN_APP_CONTAINER: DurableObjectNamespace<LoanAppContainer>;
-  ASSETS: Fetcher;
+type TelegramUpdate = {
+  callback_query?: {
+    id: string;
+    data?: string;
+    message?: { message_id?: number; chat?: { id?: number | string } };
+    from?: { id?: number | string };
+  };
+  message?: { text?: string; chat?: { id?: number | string } };
+};
+
+function json(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json" },
+  });
 }
 
-export class LoanAppContainer extends DurableObject<Env> {
-  private starting: Promise<void> | undefined;
-  private monitoring: Promise<void> | undefined;
+function escapeHtml(s: string): string {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
 
-  constructor(ctx: DurableObjectState, env: Env) {
-    super(ctx, env);
-    const container = this.ctx.container;
-    if (container?.running) {
-      void this.ctx.blockConcurrencyWhile(() =>
-        container.setInactivityTimeout(INACTIVITY_TIMEOUT_MS),
-      );
-      this.observeExit();
-    }
+function parseCallback(data: string) {
+  const m = data.match(/^(phone|appid)_(approve|reject)_(\d+)$/);
+  if (!m) return null;
+  return {
+    step: m[1] as "phone" | "appid",
+    decision: m[2] as "approve" | "reject",
+    id: Number(m[3]),
+  };
+}
+
+async function handleTelegramWebhook(request: Request): Promise<Response> {
+  const expected = ENV.telegramWebhookSecret;
+  if (expected && request.headers.get("x-telegram-bot-api-secret-token") !== expected) {
+    return json({ ok: false, error: "bad secret" }, 401);
   }
 
-  async fetch(request: Request): Promise<Response> {
-    this.starting ??= this.startAndWaitForPort().finally(() => {
-      this.starting = undefined;
-    });
-    await this.starting;
-
-    const container = this.ctx.container;
-    if (!container) {
-      return new Response("Container not available", { status: 503 });
-    }
-
-    const url = new URL(request.url);
-    url.protocol = "http:";
-    url.host = "container";
-    const forwarded = new Request(url, request);
-    forwarded.headers.delete("host");
-    return container.getTcpPort(CONTAINER_PORT).fetch(forwarded);
+  const update = (await request.json().catch(() => ({}))) as TelegramUpdate;
+  const cb = update.callback_query;
+  if (!cb?.data) {
+    return json({ ok: true });
   }
 
-  private async startAndWaitForPort(): Promise<void> {
-    const container = this.ctx.container;
-    if (!container) {
-      throw new Error("Durable Object container API is not available");
+  const parsed = parseCallback(cb.data);
+  if (!parsed) {
+    await answerCallback(cb.id, "Unknown button");
+    return json({ ok: true });
+  }
+
+  const chatId = String(cb.message?.chat?.id ?? ENV.telegramChatId ?? "");
+  const messageId = cb.message?.message_id;
+
+  try {
+    const appRow = await getLoanApplication(parsed.id);
+    if (!appRow) {
+      await answerCallback(cb.id, "Application not found");
+      return json({ ok: true });
     }
 
-    if (!container.running) {
-      const env = this.env;
-      container.start({
-        image: container.images.base,
-        instance: "basic",
-        // The Express server needs outbound internet for the Telegram
-        // Bot API and to reach the external MySQL database.
-        enableInternet: true,
-        env: {
-          NODE_ENV: env.NODE_ENV ?? "production",
-          PORT: String(CONTAINER_PORT),
-          DATABASE_URL: env.DATABASE_URL ?? "",
-          TELEGRAM_BOT_TOKEN: env.TELEGRAM_BOT_TOKEN ?? "",
-          TELEGRAM_CHAT_ID: env.TELEGRAM_CHAT_ID ?? "",
-          TELEGRAM_WEBHOOK_SECRET: env.TELEGRAM_WEBHOOK_SECRET ?? "",
-        },
-      });
-    }
-    this.observeExit();
-    await container.setInactivityTimeout(INACTIVITY_TIMEOUT_MS);
-
-    const port = container.getTcpPort(CONTAINER_PORT);
-    for (let attempt = 0; attempt < 150; attempt++) {
-      try {
-        const response = await port.fetch("http://container/health", {
-          signal: AbortSignal.timeout(1000),
-        });
-        await response.body?.cancel();
-        if (response.ok) return;
-      } catch {
-        // Container still booting — retry the readiness probe only.
+    const status = parsed.decision === "approve" ? "approved" : "rejected";
+    let changed = false;
+    if (parsed.step === "phone") {
+      // Combined Step 1 sends phone + PIN together in one message;
+      // one tap approves/rejects that pair. Step 2's verification code
+      // (appid callbacks) is decided separately below.
+      changed = await setCombinedDecision(parsed.id, status);
+      if (!changed && appRow.loanId) {
+        changed = await setPhoneDecision(parsed.id, status);
       }
-      await new Promise((resolve) => setTimeout(resolve, 200));
+    } else {
+      changed = await setAppIdDecision(parsed.id, status);
     }
-    throw new Error("Container did not become ready on port 3000");
-  }
 
-  private observeExit(): void {
-    if (this.monitoring) return;
-    const container = this.ctx.container;
-    if (!container) return;
-    this.monitoring = container
-      .monitor()
-      .then(() => console.log("Loan app container exited"))
-      .catch((error: unknown) => console.error("Loan app container failed:", error))
-      .finally(() => {
-        this.monitoring = undefined;
-      });
-    this.ctx.waitUntil(this.monitoring);
+    if (!changed) {
+      await answerCallback(cb.id, "Already decided");
+      return json({ ok: true });
+    }
+
+    await answerCallback(cb.id, parsed.decision === "approve" ? "Approved ✅" : "Rejected ❌");
+
+    if (messageId) {
+      const stepLabel = parsed.step === "phone" ? "Phone & PIN (Step 1)" : "Application ID (Step 2)";
+      const emoji = parsed.decision === "approve" ? "✅" : "❌";
+      const value =
+        parsed.step === "phone"
+          ? `${appRow.phone ?? ""}${appRow.loanId ? ` • PIN ${appRow.loanId}` : ""}`
+          : appRow.appId ?? "";
+      await editMessageDecision(
+        chatId,
+        messageId,
+        `${emoji} <b>${parsed.decision === "approve" ? "Approved" : "Rejected"}</b> — ${stepLabel}\n` +
+          `Application #${parsed.id} • ${escapeHtml(appRow.fullName ?? "")} • ${escapeHtml(value)}`,
+      );
+    }
+  } catch (e) {
+    console.error("[telegram webhook]", e);
+    await answerCallback(cb.id, "Error — please retry");
   }
+  return json({ ok: true });
+}
+
+async function handleSetupWebhook(request: Request): Promise<Response> {
+  const expected = ENV.telegramWebhookSecret;
+  if (expected && request.headers.get("x-telegram-bot-api-secret-token") !== expected) {
+    return json({ ok: false, error: "bad secret" }, 401);
+  }
+  if (!isTelegramConfigured()) {
+    return json(
+      { ok: false, error: "TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not configured" },
+      400,
+    );
+  }
+  const proto = request.headers.get("x-forwarded-proto") || new URL(request.url).protocol.replace(":", "");
+  const host = request.headers.get("x-forwarded-host") || request.headers.get("host") || "";
+  const url = `${proto}://${host}/api/telegram/webhook`;
+  const result = await setWebhook(url);
+  return json({ ok: result.ok, url, description: result.description });
+}
+
+async function handleWebhookInfo(request: Request): Promise<Response> {
+  const expected = ENV.telegramWebhookSecret;
+  if (expected && request.headers.get("x-telegram-bot-api-secret-token") !== expected) {
+    return json({ ok: false, error: "bad secret" }, 401);
+  }
+  if (!ENV.telegramBotToken) {
+    return json({ ok: false, error: "TELEGRAM_BOT_TOKEN not configured" });
+  }
+  const info = await getWebhookInfo();
+  return json({ ok: true, info });
 }
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
+    const runtimeEnv = { ...(env as unknown as Record<string, string | undefined>) };
+    if (env.DB?.connectionString) {
+      (globalThis as { __HYPERDRIVE_CONNECTION_STRING__?: string }).__HYPERDRIVE_CONNECTION_STRING__ =
+        env.DB.connectionString;
+      runtimeEnv.DATABASE_URL = env.DB.connectionString;
+    }
+    setRuntimeEnv(runtimeEnv);
     const url = new URL(request.url);
+    const path = url.pathname;
 
-    // Backend: Express + tRPC + Telegram webhook run in the container.
-    // A single named instance keeps the app stateful-safe with MySQL.
-    if (url.pathname.startsWith("/api/")) {
-      const stub = env.LOAN_APP_CONTAINER.getByName("loan-app");
-      return stub.fetch(request);
+    if (path === "/health" || path === "/api/health") {
+      return json({ status: "ok" });
+    }
+
+    if (path === "/api/platform/config.js") {
+      return new Response(publicPlatformScript(), {
+        headers: {
+          "cache-control": "no-store",
+          "content-type": "application/javascript",
+        },
+      });
+    }
+
+    if (path === "/api/telegram/webhook" && request.method === "POST") {
+      return handleTelegramWebhook(request);
+    }
+    if (path === "/api/telegram/setup-webhook" && request.method === "POST") {
+      return handleSetupWebhook(request);
+    }
+    if (path === "/api/telegram/webhook-info" && request.method === "GET") {
+      return handleWebhookInfo(request);
+    }
+
+    if (path.startsWith("/api/trpc")) {
+      return fetchRequestHandler({
+        endpoint: "/api/trpc",
+        req: request,
+        router: appRouter,
+        createContext: async () => ({
+          req: request as never,
+          res: { clearCookie: () => {} } as never,
+          user: null,
+        }),
+      });
+    }
+
+    if (path.startsWith("/api/")) {
+      return json({ error: "Not found" }, 404);
     }
 
     // Everything else: built frontend with SPA fallback.

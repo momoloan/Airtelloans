@@ -52,9 +52,14 @@ let _db: ReturnType<typeof createDb> | null = null;
 
 // Lazily create the drizzle instance so local tooling can run without a DB.
 export async function getDb() {
-  if (!_db && process.env.DATABASE_URL) {
+  // On Cloudflare Workers the Worker injects the Hyperdrive MySQL
+  // connection string as DATABASE_URL (see cloudflare/worker.ts); in
+  // Node/local dev it comes from process.env via ENV. Either way this
+  // file only reads ENV.databaseUrl.
+  const uri = ENV.databaseUrl;
+  if (!_db && uri) {
     try {
-      _db = createDb(process.env.DATABASE_URL);
+      _db = createDb(uri);
     } catch (error) {
       console.warn("[Database] Failed to connect:", error);
       _db = null;

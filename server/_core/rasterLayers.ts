@@ -55,7 +55,7 @@ export function readRasterPng(value: string) {
         (colorType === 0 && size === 2) ||
         (colorType === 2 && size === 6) ||
         (colorType === 3 &&
-          bytes.subarray(offset + 8, end - 4).some(alpha => alpha < 255));
+          bytes.subarray(offset + 8, end - 4).some((alpha: number) => alpha < 255));
     }
     if (type === "IDAT" && size) hasData = true;
     if (type === "IEND") {

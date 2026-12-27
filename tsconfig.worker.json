@@ -1,12 +1,15 @@
 {
-  "include": ["cloudflare/worker.ts"],
-  "exclude": ["node_modules"],
+  "include": ["cloudflare/worker.ts", "server/**/*.ts", "shared/**/*.ts", "drizzle/**/*.ts"],
+  "exclude": ["node_modules", "server/**/*.test.ts"],
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["esnext"],
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "types": ["@cloudflare/workers-types"],
+    "types": ["@cloudflare/workers-types", "node"],
+    "paths": {
+      "@shared/*": ["./shared/*"]
+    },
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
