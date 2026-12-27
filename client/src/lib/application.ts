@@ -48,7 +48,10 @@ export function loadApplication(): LoanApplicationData {
   try {
     const raw = sessionStorage.getItem(KEY);
     if (!raw) return { ...emptyApplication };
-    return { ...emptyApplication, ...JSON.parse(raw) };
+    const parsed = { ...emptyApplication, ...JSON.parse(raw) };
+    // Terms are chosen from a 1-12 month dropdown; clamp any older saved value.
+    parsed.calcTerm = Math.min(12, Math.max(1, parsed.calcTerm || 12));
+    return parsed;
   } catch {
     return { ...emptyApplication };
   }

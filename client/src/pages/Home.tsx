@@ -92,7 +92,7 @@ export default function Home() {
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
 
   const [calcAmount, setCalcAmount] = useState(saved.calcAmount || 10000);
-  const [calcTerm, setCalcTerm] = useState(saved.calcTerm || 12);
+  const [calcTerm, setCalcTerm] = useState(Math.min(12, Math.max(1, saved.calcTerm || 12)));
 
   useEffect(() => {
     document.title = "Loan Application | Warm Brass Loans";
@@ -165,7 +165,7 @@ export default function Home() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3 text-sm">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-2"><Percent className="h-4 w-4 text-[#F5BFC6]" /> 5% interest per month</span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-2"><Clock className="h-4 w-4 text-[#F5BFC6]" /> 1–60 month terms</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-2"><Clock className="h-4 w-4 text-[#F5BFC6]" /> 1–12 month terms</span>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-2"><ShieldCheck className="h-4 w-4 text-[#F5BFC6]" /> Your details stay on this page</span>
           </div>
         </div>
@@ -297,7 +297,7 @@ export default function Home() {
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FCE8EB] text-[#ED1C24]"><Calculator className="h-5 w-5" /></span>
             <div>
               <h2 className="text-xl font-bold text-[#293F56]" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>3. Loan calculator</h2>
-              <p className="text-sm text-[#5B6B7A]">Move the sliders — your repayment updates instantly at <strong className="text-[#293F56]">5% interest per month</strong> ({MONTHLY_RATE * 100}%).</p>
+              <p className="text-sm text-[#5B6B7A]">Adjust the amount and choose a term — your repayment updates instantly at <strong className="text-[#293F56]">5% interest per month</strong> ({MONTHLY_RATE * 100}%).</p>
             </div>
           </div>
 
@@ -317,18 +317,23 @@ export default function Home() {
 
               <div>
                 <div className="mb-2 flex items-center justify-between">
-                  <Label className="font-medium text-[#293F56]">Repayment term</Label>
+                  <Label htmlFor="calc-term" className="font-medium text-[#293F56]">Repayment term</Label>
                   <span className="rounded-full bg-[#FCE8EB] px-3 py-1 text-sm font-bold text-[#293F56]">{calcTerm} month{calcTerm === 1 ? "" : "s"}</span>
                 </div>
-                <Slider value={[calcTerm]} min={1} max={60} step={1} onValueChange={([v]) => setCalcTerm(v)} />
-                <div className="mt-1.5 flex justify-between text-xs text-[#5B6B7A]"><span>1 month</span><span>60 months</span></div>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {[6, 12, 24, 36, 48, 60].map((m) => (
-                    <button key={m} type="button" onClick={() => setCalcTerm(m)} className={calcTerm === m ? "rounded-full bg-[#293F56] px-3.5 py-1.5 text-sm font-medium text-white" : "rounded-full border border-[#F5BFC6] bg-white px-3.5 py-1.5 text-sm font-medium text-[#293F56] hover:bg-[#FCE8EB]"}>
-                      {m} mo
-                    </button>
+                <select
+                  id="calc-term"
+                  className={selectCls}
+                  value={calcTerm}
+                  onChange={(e) => setCalcTerm(Number(e.target.value))}
+                  aria-label="Repayment term in months"
+                >
+                  {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
+                    <option key={m} value={m}>
+                      {m} month{m === 1 ? "" : "s"}
+                    </option>
                   ))}
-                </div>
+                </select>
+                <p className="mt-1.5 text-xs text-[#5B6B7A]">Choose 1 to 12 months — your monthly repayment updates instantly.</p>
               </div>
 
               <div className="rounded-xl bg-[#FFFFFF] p-4 text-sm leading-relaxed text-[#3D4A57]">
