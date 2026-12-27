@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "warm-brass-loans",
+  "account_id": "f3e25705703945618e53652fa165b686",
   "main": "cloudflare/worker.ts",
   "compatibility_date": "2026-12-01",
   "observability": {

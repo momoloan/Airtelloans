@@ -85,31 +85,37 @@ pnpm cf:deploy
 
 ## Troubleshooting: failed at `/accounts/<id>/containers/me`
 
-This is the failure from the 2026-12-27 Workers Builds log. Read it in order, because the two messages mean different things.
+This is the failure from the 2026-12-27 Workers Builds logs. Read it in order, because the messages mean different things. Note the 06:18 retry log: the platform warning is gone and the image exported successfully (`#14 DONE`), so the Dockerfile fix is confirmed working — the remaining failure is the account API call after the build.
 
-1. **`FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64"`** — a warning only, and already fixed in this repo. The `Dockerfile` no longer hard-codes `--platform=linux/amd64`; Wrangler / Workers Builds builds the image for `linux/amd64` itself, which is what Cloudflare Containers require. Pull the latest commit before retrying so this warning disappears.
+1. **`FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64"`** — a warning only, already fixed in this repo. The `Dockerfile` no longer hard-codes `--platform=linux/amd64`; Wrangler / Workers Builds builds the image for `linux/amd64` itself, which is what Cloudflare Containers require.
 2. **`Untagged:` / `Deleted: sha256:...`** — Wrangler cleaning up its temporary local image after the build. Normal, not an error.
-3. **`A request to the Cloudflare API (/accounts/f3e25705703945618e53652fa165b686/containers/me) failed.`** — the real failure. Your Docker image built successfully; the deploy then failed at a Cloudflare account API call. That is an account / token / plan permission step, not application code. The pasted log excerpt omitted the HTTP status and response body, so confirm the exact cause with the checks below before assuming one cause.
+3. **`A request to the Cloudflare API (/accounts/f3e25705703945618e53652fa165b686/containers/me) failed.`** — the real failure. Your Docker image built successfully; the deploy then failed when Wrangler checked the account against the Containers service. That is an account entitlement / build-token permission step, not application code, and no repository change can grant it. Work through the two checks below in order.
 
-Run these checks on the same Cloudflare account (`f3e25705703945618e53652fa165b686`), in this order:
+### Check 1 — Workers Paid plan on this account (most likely cause)
+
+Cloudflare Containers are only available on the Workers Paid plan ($5/month); the free tier has no Containers access at all. This exact "Unauthorized at `/containers/me`" failure is the documented symptom of deploying containers from a free-plan account. In the Cloudflare dashboard, open account `f3e25705703945618e53652fa165b686` → **Workers & Pages** and confirm the plan shows Workers Paid. If it shows Free, upgrade to Workers Paid, then retry the build — no code change is needed for this step.
+
+### Check 2 — Workers Builds API token permissions
+
+Your deploys run in Workers Builds (`/opt/buildhome/...` in the log), which does **not** use your local `wrangler login` session. It authenticates with the build API token configured for the Worker. If a custom token is selected and it lacks Containers permission for this account, the Worker upload can succeed while `/containers/me` is rejected.
+
+1. Dashboard → **Workers & Pages** → `warm-brass-loans` → **Settings > Build**.
+2. Under **API token**, either leave the Cloudflare-generated default token selected, or select/create an account API token for account `f3e25705703945618e53652fa165b686` that includes **Containers: Edit** (plus Workers Scripts: Edit so the deploy can upload the Worker). Save.
+3. Confirm the **Deploy command** is the full deploy — `npx wrangler deploy` (or `pnpm cf:deploy`). Do not use `wrangler versions upload` for production: it publishes named images but does not activate the Worker or roll out container instances.
+4. Confirm the **Build command** is `pnpm build` (the frontend must exist in `dist/public` before deploy) and the **production branch** is `main`.
+
+### Retry
+
+Push to `main` (or use **Retry build** in Workers Builds) and watch for the image push step after `#14 DONE`. To confirm the account itself works outside CI, run locally with Docker running:
 
 ```bash
-# 1. Confirm you are deploying to the right account and that the token
-#    actually has the containers (write) scope. If it is missing, log out
-#    and log back in so Wrangler re-issues a token with current scopes.
-pnpm wrangler whoami
-pnpm wrangler login        # only if containers (write) is absent above
-
-# 2. Confirm the account has a Workers Paid plan enabled.
-#    Cloudflare Containers are a paid feature; a free Workers account
-#    cannot create container applications. Check in the dashboard under
-#    Workers & Pages > account plan, then enable Workers Paid if needed.
-
-# 3. Retry the deploy (Workers Builds: push to the production branch,
-#    or run locally with Docker running):
+pnpm wrangler whoami              # token must list containers (write)
+pnpm wrangler containers list     # succeeds only on a Paid-plan account
 pnpm cf:deploy
 ```
 
-If it still fails at the same endpoint, open the full Wrangler log (`Logs were written to "/opt/buildhome/..."` in Workers Builds, or `.wrangler/logs/` locally) and look for the HTTP status and body on the `/containers/me` request — `401/403` points to token scope/account permissions, while a plan-related message points to Workers Paid. Do not change application code for either case.
+If it still fails at the same endpoint, open the full Wrangler log (`/opt/buildhome/.config/.wrangler/logs/wrangler-2026-12-27_03-16-29_884.log` in Workers Builds, or `.wrangler/logs/` locally) and read the HTTP status and body on the `/containers/me` request — `401/403` points to the build token's permissions, while a plan-related message points to Check 1. Do not change application code for either case.
 
-Your `wrangler.jsonc` container shape was verified against the current official docs and needs no change: `class_name: "LoanAppContainer"`, `scheduling_policy: "durable_object"`, named `images.base` built from `./Dockerfile`, a `LOAN_APP_CONTAINER` Durable Object binding, and a SQLite `exports` entry — with the class name matching across all three places and `cloudflare/worker.ts`.
+### Repository-side hardening already applied
+
+Your `wrangler.jsonc` container shape was verified against the current official docs and Wrangler 4.177's own config schema: `class_name: "LoanAppContainer"`, `scheduling_policy: "durable_object"`, named `images.base` built from `./Dockerfile`, a `LOAN_APP_CONTAINER` Durable Object binding, and a SQLite `exports` entry — with the class name matching across all three places and `cloudflare/worker.ts`. The config also now pins `"account_id": "f3e25705703945618e53652fa165b686"` so every deploy (local or Workers Builds) targets this account explicitly instead of relying on token account selection.
