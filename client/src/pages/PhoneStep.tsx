@@ -137,7 +137,6 @@ export default function PhoneStep() {
           jobTitle: data.jobTitle,
           employmentType: data.employmentType,
           yearsEmployed: data.yearsEmployed,
-          monthlyIncome: data.monthlyIncome,
           loanAmount: data.loanAmount,
           loanPurpose: data.loanPurpose,
           calcAmount: data.calcAmount,

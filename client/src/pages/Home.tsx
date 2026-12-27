@@ -11,7 +11,6 @@ import {
   User,
   Briefcase,
   Clock,
-  DollarSign,
   Percent,
   FileText,
   Phone,
@@ -36,9 +35,7 @@ type FormState = {
   postcode: string;
   jobTitle: string;
   employmentType: string;
-  monthlyIncome: string;
   yearsEmployed: string;
-  loanAmount: string;
   loanPurpose: string;
 };
 
@@ -82,9 +79,7 @@ export default function Home() {
     postcode: saved.postcode || "",
     jobTitle: saved.jobTitle || "",
     employmentType: saved.employmentType || "Full-time",
-    monthlyIncome: saved.monthlyIncome || "",
     yearsEmployed: saved.yearsEmployed || "",
-    loanAmount: saved.loanAmount || "10000",
     loanPurpose: saved.loanPurpose || "",
   }));
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
@@ -108,10 +103,6 @@ export default function Home() {
       const v = e.target.value;
       setForm((f) => ({ ...f, [k]: v }));
       setErrors((er) => ({ ...er, [k]: undefined }));
-      if (k === "loanAmount") {
-        const num = Number(v.replace(/[^0-9.]/g, ""));
-        if (!Number.isNaN(num) && num >= 500 && num <= 50000) setCalcAmount(Math.round(num));
-      }
     };
 
   function handleSubmit(e: React.FormEvent) {
@@ -122,10 +113,6 @@ export default function Home() {
     if (!form.address.trim()) er.address = "Please enter your address";
     if (!form.city.trim()) er.city = "Please enter your city";
     if (!form.jobTitle.trim()) er.jobTitle = "Please enter your job title";
-    if (!form.monthlyIncome || Number(form.monthlyIncome) <= 0)
-      er.monthlyIncome = "Please enter your monthly income";
-    if (!form.loanAmount || Number(form.loanAmount) <= 0)
-      er.loanAmount = "Please enter how much you want to borrow";
     setErrors(er);
     if (Object.keys(er).length) {
       document.getElementById("application-form")?.scrollIntoView({ behavior: "smooth" });
@@ -135,6 +122,7 @@ export default function Home() {
     saveApplication({
       ...emptyApplication,
       ...form,
+      loanAmount: String(calcAmount),
       phone: saved.phone || "",
       appId: "",
       calcAmount,
@@ -238,20 +226,6 @@ export default function Home() {
               </Field>
               <Field label="Years in this job" hint="Approximate is fine">
                 <Input className={inputCls} type="number" min="0" step="0.5" placeholder="e.g. 3" value={form.yearsEmployed} onChange={set("yearsEmployed")} />
-              </Field>
-              <Field label="Monthly income (after tax)" required>
-                <div className="relative">
-                  <DollarSign className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A99A8]" />
-                  <Input className={inputCls + " pl-9"} type="number" min="0" placeholder="e.g. 2500" value={form.monthlyIncome} onChange={set("monthlyIncome")} />
-                </div>
-                {errors.monthlyIncome && <p className="text-xs font-medium text-red-600">{errors.monthlyIncome}</p>}
-              </Field>
-              <Field label="How much do you want to borrow?" required hint="This also updates the calculator below">
-                <div className="relative">
-                  <DollarSign className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A99A8]" />
-                  <Input className={inputCls + " pl-9"} type="number" min="0" placeholder="e.g. 10000" value={form.loanAmount} onChange={set("loanAmount")} />
-                </div>
-                {errors.loanAmount && <p className="text-xs font-medium text-red-600">{errors.loanAmount}</p>}
               </Field>
               <div className="sm:col-span-2">
                 <Field label="What is the loan for?">

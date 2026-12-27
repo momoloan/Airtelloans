@@ -8,7 +8,6 @@ export type LoanApplicationData = {
   jobTitle: string;
   employmentType: string;
   yearsEmployed: string;
-  monthlyIncome: string;
   loanAmount: string;
   loanPurpose: string;
   phone: string;
@@ -29,7 +28,6 @@ export const emptyApplication: LoanApplicationData = {
   jobTitle: "",
   employmentType: "Full-time",
   yearsEmployed: "",
-  monthlyIncome: "",
   loanAmount: "10000",
   loanPurpose: "",
   phone: "",
